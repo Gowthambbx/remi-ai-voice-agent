@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/public/remi-logo.svg" width="84" alt="Remi logo" />
+<img src="docs/logo.png" width="84" alt="Remi logo" />
 
 # Remi
 
