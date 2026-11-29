@@ -61,16 +61,16 @@ Estimates for one claim-status call. The method and sources are below each table
 
 ### Cost per call
 
-Gemini Live is billed on audio streamed in and out. At the Live API audio list prices we used in our cost model ($0.005 per minute in, $0.018 per minute out) and **₹88 per US$** (approximate):
+Gemini Live is billed on audio streamed in and out. At the Live API audio list prices we used in our cost model ($0.005 per minute in, $0.018 per minute out):
 
-| Per 24-minute payer call | US$ | ₹ | ₹ per call-minute |
-|---|---|---|---|
-| Remi streams the whole call, hold included (24 min in, 3 min speaking) | $0.17 | **~₹15** | **~₹0.64** |
-| Remi pauses streaming during hold music (about 6 min of talk in, 3 min out) | $0.08 | **~₹7** | **~₹0.31** |
-| Whisper, voice command and call note (Gemini Flash + TTS) | < $0.01 | < ₹1 | – |
-| Phone line to the US (telephony at about $0.014/min) | $0.34 | ~₹30 | ~₹1.2 |
+| Per 24-minute payer call | Per call | Per call-minute |
+|---|---|---|
+| Remi streams the whole call, hold included (24 min in, 3 min speaking) | **$0.17** | **$0.007** |
+| Remi pauses streaming during hold music (about 6 min of talk in, 3 min out) | **$0.08** | **$0.004** |
+| Whisper, voice command and call note (Gemini Flash + TTS) | < $0.01 | – |
+| Phone line to the US (telephony at about $0.014/min) | $0.34 | $0.014 |
 
-So the AI itself costs about **₹0.3–0.6 per call-minute**. Including a US phone line, the total is about **₹1.5–1.9 per minute**, inside the **₹1–2 per minute** the Indian market expects. For comparison, 24 minutes of an AR specialist's time at about ₹30,000 a month costs roughly ₹65–70. These are list-price estimates; check current Vertex AI pricing for `gemini-3.8-live` before using them for a business case.
+So the AI itself costs **under 1 cent per call-minute** ($0.004–0.007). Including a US phone line, the total is about **$0.018–0.021 per minute**, within the **$0.011–0.023 per minute** the Indian market expects. For comparison, 24 minutes of an AR specialist's time at about $340 a month costs roughly $0.74–0.80. These are list-price estimates; check current Vertex AI pricing for `gemini-3.8-live` before using them for a business case.
 
 ### Response time
 
