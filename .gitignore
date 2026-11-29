@@ -38,3 +38,7 @@ manual/remi-logo.svg
 *.pem
 *credentials*.json
 video/promo/vo/
+deck/render/
+deck/source.pptx
+deck/tpl_*
+deck/node_modules/
