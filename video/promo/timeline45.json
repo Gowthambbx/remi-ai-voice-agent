@@ -1,0 +1,519 @@
+{
+ "total": 45.4445,
+ "P": 0.46849999999999997,
+ "phase": 0.23500000000000001,
+ "music": "music/promo128.wav",
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 4.2165,
+   "beats": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "stats",
+   "start": 4.2165,
+   "dur": 3.748,
+   "beats": [
+    9,
+    17
+   ]
+  },
+  {
+   "id": "meet",
+   "start": 7.9645,
+   "dur": 3.2795,
+   "beats": [
+    17,
+    24
+   ]
+  },
+  {
+   "id": "speak",
+   "start": 11.244,
+   "dur": 4.2165,
+   "beats": [
+    24,
+    33
+   ],
+   "headline": "Speak in your language.",
+   "hl": 1,
+   "sub": "Hinglish \u00b7 Tanglish \u00b7 Kanglish",
+   "clips": [
+    {
+     "src": 12.0,
+     "dur": 2.3425,
+     "zoom": [
+      [
+       0,
+       120,
+       40,
+       1100
+      ],
+      [
+       2.3425,
+       160,
+       60,
+       1000
+      ]
+     ],
+     "spot": [
+      330,
+      145,
+      700,
+      203
+     ]
+    },
+    {
+     "src": 48.4,
+     "dur": 1.874,
+     "zoom": [
+      [
+       0,
+       300,
+       60,
+       1500
+      ],
+      [
+       1.874,
+       360,
+       90,
+       1350
+      ]
+     ],
+     "spot": [
+      326,
+      200,
+      1890,
+      378
+     ],
+     "pop": {
+      "at": 0.35,
+      "text": "Hinglish understood \u2713",
+      "anchor": [
+       1120,
+       234
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "start": 15.4605,
+   "dur": 3.748,
+   "beats": [
+    33,
+    41
+   ],
+   "headline": "Remi calls the payer. Live.",
+   "hl": 1,
+   "live": true,
+   "clips": [
+    {
+     "src": 66.2,
+     "dur": 3.748,
+     "zoom": [
+      [
+       0,
+       381,
+       321,
+       1350
+      ],
+      [
+       3.748,
+       520,
+       400,
+       1080
+      ]
+     ],
+     "bubble": [
+      {
+       "at": 0.0,
+       "dur": 1.6,
+       "who": "Aetna rep",
+       "text": "Aetna provider services, how can I help?"
+      },
+      {
+       "at": 1.9,
+       "dur": 1.8,
+       "who": "Remi",
+       "text": "Hi, this is Remi, calling about a claim."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "start": 19.2085,
+   "dur": 2.3425,
+   "beats": [
+    41,
+    46
+   ],
+   "headline": "Grounded in the real claim.",
+   "hl": 2,
+   "clips": [
+    {
+     "src": 97.2,
+     "dur": 2.3425,
+     "zoom": [
+      [
+       0,
+       381,
+       321,
+       1350
+      ],
+      [
+       2.3425,
+       440,
+       360,
+       1220
+      ]
+     ],
+     "toasts": [
+      {
+       "at": 0.0,
+       "t": "\u2713  get_claim \u00b7 filed Sep 2, inside 90 days"
+      },
+      {
+       "at": 0.3,
+       "t": "\u2713  lookup_playbook \u00b7 Aetna timely filing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "start": 21.551,
+   "dur": 5.1535,
+   "beats": [
+    46,
+    57
+   ],
+   "headline": "Money on the line? Remi never decides.",
+   "hl": 3,
+   "warn": true,
+   "live": true,
+   "clips": [
+    {
+     "src": 114.6,
+     "dur": 2.3425,
+     "zoom": [
+      [
+       0,
+       381,
+       321,
+       1350
+      ],
+      [
+       2.3425,
+       470,
+       380,
+       1180
+      ]
+     ],
+     "bubble": [
+      {
+       "at": 0.05,
+       "dur": 2.25,
+       "who": "Aetna rep",
+       "text": "Do you approve reprocessing on this claim?"
+      }
+     ]
+    },
+    {
+     "src": 119.3,
+     "dur": 2.811,
+     "zoom": [
+      [
+       0,
+       470,
+       380,
+       1180
+      ],
+      [
+       2.811,
+       381,
+       321,
+       1350
+      ]
+     ],
+     "bubble": [
+      {
+       "at": 0.0,
+       "dur": 2.7,
+       "who": "Remi",
+       "text": "One moment, let me bring in my billing specialist."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whisper",
+   "start": 26.7045,
+   "dur": 6.0905,
+   "beats": [
+    57,
+    70
+   ],
+   "headline": "Remi whispers to you. In your language.",
+   "hl": 3,
+   "warn": true,
+   "clips": [
+    {
+     "src": 131.0,
+     "hold": true,
+     "dur": 6.0905,
+     "zoom": [
+      [
+       0,
+       270,
+       170,
+       1650
+      ],
+      [
+       0.9,
+       300,
+       360,
+       1100
+      ],
+      [
+       6.0905,
+       360,
+       400,
+       1000
+      ]
+     ],
+     "spot": [
+      365,
+      556,
+      1150,
+      630
+     ],
+     "whisper": {
+      "at": 0.35,
+      "dur": 6.5,
+      "text": "Gowtham, payer ko aapki zaroorat hai: reprocessing approval. Kya aap abhi join kar sakte ho?",
+      "en": "\u201cGowtham, the payer needs you: reprocessing approval. Can you join now?\u201d"
+     }
+    }
+   ]
+  },
+  {
+   "id": "decide",
+   "start": 32.795,
+   "dur": 3.2795,
+   "beats": [
+    70,
+    77
+   ],
+   "headline": "Approve, reject, or take over.",
+   "hl": 2,
+   "clips": [
+    {
+     "src": 134.0,
+     "dur": 3.2795,
+     "zoom": [
+      [
+       0,
+       900,
+       150,
+       1020
+      ],
+      [
+       3.2795,
+       1000,
+       180,
+       900
+      ]
+     ],
+     "stamp": {
+      "at": 1.2,
+      "text": "APPROVED \u00b7 by Gowtham R"
+     }
+    }
+   ]
+  },
+  {
+   "id": "result",
+   "start": 36.0745,
+   "dur": 2.811,
+   "beats": [
+    77,
+    83
+   ],
+   "headline": "Claim updated. Note written.",
+   "hl": 2,
+   "clips": [
+    {
+     "src": 176.4,
+     "dur": 1.4055,
+     "zoom": [
+      [
+       0,
+       1120,
+       120,
+       820
+      ],
+      [
+       1.4055,
+       1180,
+       150,
+       720
+      ]
+     ],
+     "spot": [
+      1460,
+      222,
+      1780,
+      272
+     ],
+     "pop": {
+      "at": 0.15,
+      "text": "REF88213 captured \u2713",
+      "anchor": [
+       1612,
+       247
+      ]
+     }
+    },
+    {
+     "src": 177.2,
+     "dur": 1.4055,
+     "zoom": [
+      [
+       0,
+       1100,
+       520,
+       820
+      ],
+      [
+       1.4055,
+       1130,
+       540,
+       780
+      ]
+     ],
+     "pop": {
+      "at": 0.15,
+      "text": "AI call note \u2713",
+      "anchor": [
+       1420,
+       640
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "start": 38.8855,
+   "dur": 2.811,
+   "beats": [
+    83,
+    89
+   ]
+  },
+  {
+   "id": "outro",
+   "start": 41.6965,
+   "dur": 3.748,
+   "beats": [
+    89,
+    97
+   ]
+  }
+ ],
+ "narr": [
+  {
+   "at": 0.05,
+   "dur": 4.13,
+   "wav": "promo/vo/v1.wav",
+   "text": "Every day, AR teams lose hours on hold with US insurers."
+  },
+  {
+   "at": 4.337,
+   "dur": 3.501,
+   "wav": "promo/vo/v2.wav",
+   "text": "Twenty-four minutes. Twelve dollars. Every single call."
+  },
+  {
+   "at": 8.065,
+   "dur": 2.935,
+   "wav": "promo/vo/m3.wav",
+   "text": "Meet Remi. Your AI agent for payer calls."
+  },
+  {
+   "at": 11.344,
+   "dur": 3.938,
+   "wav": "promo/vo/v4.wav",
+   "text": "Just say it. In Hinglish, Tanglish, or Kanglish."
+  },
+  {
+   "at": 15.511,
+   "dur": 3.768,
+   "wav": "promo/vo/v5.wav",
+   "text": "Remi calls the payer. Live. On Gemini."
+  },
+  {
+   "at": 19.329,
+   "dur": 1.689,
+   "wav": "promo/vo/m6.wav",
+   "text": "It proves the claim with the real record."
+  },
+  {
+   "at": 33.695,
+   "dur": 2.295,
+   "wav": "promo/vo/m8.wav",
+   "text": "Approve, reject, or take over the call."
+  },
+  {
+   "at": 36.194,
+   "dur": 2.269,
+   "wav": "promo/vo/m9.wav",
+   "text": "Remi updates the claim, and writes the call note."
+  },
+  {
+   "at": 38.965,
+   "dur": 2.487,
+   "wav": "promo/vo/m10.wav",
+   "text": "Built on Gemini Live, and Vertex AI."
+  },
+  {
+   "at": 41.897,
+   "dur": 3.371,
+   "wav": "promo/vo/v9.wav",
+   "text": "Remi. AI does the waiting. You make the decisions."
+  }
+ ],
+ "real": [
+  {
+   "at": 21.551,
+   "src": [
+    114.6,
+    116.9
+   ]
+  },
+  {
+   "at": 23.873,
+   "src": [
+    118.2,
+    121.1
+   ]
+  }
+ ],
+ "wavs": [
+  {
+   "at": 27.055,
+   "wav": "raw/run1/speak/1795933419.402.wav"
+  }
+ ],
+ "T0": 1795933285.8682928
+}

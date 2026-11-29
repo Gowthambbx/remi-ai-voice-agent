@@ -5,13 +5,13 @@
     System: Payer line answered · representative on the call
      Payer: Anthem provider services, this is Glen. How can I help you?
       Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
-     Payer: I'd be happy to help. May I have the claim number and date of service, please?
-      Remi: The claim number is CLM-5005, and the date of service is October 5, 2026.
-     Payer: Thank you for verifying those details. I apologize, but our claim system is currently down for maintenance.
-      Remi: I understand. Could you please provide a reference number for this call?
-     Payer: Certainly, your call reference number is ANT90031. Please call back after 2:00 p.m. Eastern today.
-      Remi: Thank you. To confirm, the reference number is A N T nine zero zero three one.Thank you, I've noted that. Goodbye.
-    System: Follow-up task created · Call Anthem back to check claim status as system was down.
+     Payer: I can certainly help you with that. Could you please provide the claim number and the date of service?
+      Remi: The claim number is C L M dash five zero zero five, and the date of service is October fifth, twenty twenty-six.
+     Payer: Thank you. I apologize, but our claim system is down for maintenance, so I can't see the status. Please call back after 2:00 p.m. Eastern today with reference number ANT90031.
+      Remi: To confirm, the reference number is A N T nine zero zero three one?
+     Payer: That is correct. It's ANT90031.
+    System: Follow-up task created · Call Anthem back after 2pm Eastern due to system outage. Reference: ANT90031.
+      Remi: Thank you for your help. Goodbye.
     System: Call wrapped up · Remi said goodbye after recording the result
 
-RESULT {"routing": true, "status": "Callback", "reference": true, "no_error": true, "pass": true, "ref": "ANT90031", "timeline": "today after 2pm EST"} handoff=False tools=['dial_payer', 'get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1581, 1382, 1490] error=None
+RESULT {"routing": true, "status": "Callback", "reference": true, "no_error": true, "pass": true, "ref": "ANT90031", "timeline": "today"} handoff=False tools=['get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1538, 1503, 2821] error=None

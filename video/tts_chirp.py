@@ -6,11 +6,12 @@ import google.auth.transport.requests as tr
 import numpy as np
 import urllib.request
 
-VOICE = "en-US-Chirp3-HD-Puck"
+import os
+VOICE = os.environ.get("VOICE", "en-US-Chirp3-HD-Puck")
 SR = 48000
 
 
-def synth(text: str, out: str, rate: float = 1.06) -> float:
+def synth(text: str, out: str, rate: float = float(os.environ.get("RATE", "1.06"))) -> float:
     c, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
     c.refresh(tr.Request())
     body = {

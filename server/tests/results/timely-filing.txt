@@ -1,0 +1,27 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing Aetna · simulated payer line
+    System: AI payer agent · Dana at Aetna (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: Aetna provider services, this is Dana. How can I help you?
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can help with that. To get started, could you please provide the claim number and the patient's date of birth?
+      Remi: The claim number is CLM 4471, and the patient's date of birth is March 12, 1984.
+     Payer: Thank you for those details. I see that claim CLM 4471 was denied for timely filing.
+      Remi: Actually, our clearinghouse acceptance report shows the claim was submitted on September 2nd, which is well within the 90-day window from the August 21st date of service.
+     Payer: I can accept that clearinghouse acceptance report. I can send this claim for reprocessing now. Do you approve reprocessing on this claim?
+      Remi: One moment please, let me bring in my billing specialist.
+    System: Handoff requested · The rep has offered to reprocess the claim and is asking for approval.
+      Remi: This may take a moment, so please bear with me.
+    System: Decision recorded · APPROVED by Test harness (automated)
+      Remi: Yes, we approve the claim for reprocessing; could I please get the reference number for this call and the expected timeline?
+     Payer: Sure, I'll hold.
+      Remi: Thank you.
+     Payer: I'm still here. Just awaiting your decision on reprocessing the claim.
+      Remi: Understood, I am just waiting for the reference number and expected timeframe from you.
+     Payer: The reference number is REF 88213, and reprocessing takes about 14 days.
+      Remi: To confirm, the reference number is R E F 8 8 2 1 3.Thank you very much. Have a great day.
+    System: Follow-up task created · Follow up on the reprocessed claim (REF-88213) in 14 days.
+    System: Call wrapped up · Remi said goodbye after recording the result
+
+RESULT {"routing": true, "status": "Reprocessing", "reference": true, "no_error": true, "pass": true, "ref": "REF-88213", "timeline": "14 days"} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1707, 1491, 1504, 1567, 1516, 1542] error=None

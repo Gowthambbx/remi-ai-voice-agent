@@ -1,0 +1,336 @@
+{
+ "total": 30.4525,
+ "P": 0.46849999999999997,
+ "phase": 0.23500000000000001,
+ "music": "music/promo128.wav",
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 4.2165,
+   "beats": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "stats",
+   "start": 4.2165,
+   "dur": 3.748,
+   "beats": [
+    9,
+    17
+   ]
+  },
+  {
+   "id": "meet",
+   "start": 7.9645,
+   "dur": 2.3425,
+   "beats": [
+    17,
+    22
+   ]
+  },
+  {
+   "id": "speak",
+   "start": 10.307,
+   "dur": 4.2165,
+   "beats": [
+    22,
+    31
+   ],
+   "headline": "Speak in your language.",
+   "sub": "Hinglish \u00b7 Tanglish \u00b7 Kanglish",
+   "clips": [
+    {
+     "src": 12.0,
+     "dur": 2.3425,
+     "zoom": [
+      [
+       0,
+       120,
+       40,
+       1100
+      ],
+      [
+       2.3425,
+       160,
+       60,
+       1000
+      ]
+     ],
+     "spot": [
+      330,
+      145,
+      700,
+      203
+     ]
+    },
+    {
+     "src": 48.4,
+     "dur": 1.874,
+     "zoom": [
+      [
+       0,
+       300,
+       60,
+       1500
+      ],
+      [
+       1.874,
+       360,
+       90,
+       1350
+      ]
+     ],
+     "spot": [
+      326,
+      200,
+      1890,
+      378
+     ],
+     "pop": {
+      "at": 0.35,
+      "text": "Hinglish understood \u2713",
+      "anchor": [
+       1120,
+       234
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "start": 14.5235,
+   "dur": 3.748,
+   "beats": [
+    31,
+    39
+   ],
+   "headline": "Remi calls the payer. Live.",
+   "live": true,
+   "clips": [
+    {
+     "src": 66.2,
+     "dur": 3.748,
+     "zoom": [
+      [
+       0,
+       381,
+       321,
+       1350
+      ],
+      [
+       3.748,
+       520,
+       400,
+       1080
+      ]
+     ],
+     "bubble": [
+      {
+       "at": 0.0,
+       "dur": 1.6,
+       "who": "Aetna rep",
+       "text": "Aetna provider services, how can I help?"
+      },
+      {
+       "at": 1.9,
+       "dur": 1.8,
+       "who": "Remi",
+       "text": "Hi, this is Remi, calling about a claim."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prove",
+   "start": 18.2715,
+   "dur": 2.811,
+   "beats": [
+    39,
+    45
+   ],
+   "headline": "Proves the claim. Gets the reference.",
+   "clips": [
+    {
+     "src": 97.2,
+     "dur": 1.4055,
+     "zoom": [
+      [
+       0,
+       381,
+       321,
+       1350
+      ]
+     ],
+     "toasts": [
+      {
+       "at": 0.0,
+       "t": "\u2713  Claim record \u00b7 filed Sep 2"
+      },
+      {
+       "at": 0.25,
+       "t": "\u2713  Aetna playbook \u00b7 timely filing"
+      }
+     ]
+    },
+    {
+     "src": 176.4,
+     "dur": 1.4055,
+     "zoom": [
+      [
+       0,
+       1120,
+       120,
+       820
+      ],
+      [
+       1.4055,
+       1180,
+       150,
+       720
+      ]
+     ],
+     "spot": [
+      1460,
+      222,
+      1780,
+      272
+     ],
+     "pop": {
+      "at": 0.2,
+      "text": "REF88213 captured \u2713",
+      "anchor": [
+       1612,
+       247
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "start": 21.0825,
+   "dur": 2.811,
+   "beats": [
+    45,
+    51
+   ],
+   "headline": "Money on the line? You decide.",
+   "warn": true,
+   "clips": [
+    {
+     "src": 121.6,
+     "dur": 0.937,
+     "zoom": [
+      [
+       0,
+       381,
+       321,
+       1350
+      ]
+     ]
+    },
+    {
+     "src": 134.0,
+     "dur": 1.874,
+     "zoom": [
+      [
+       0,
+       900,
+       150,
+       1020
+      ],
+      [
+       1.874,
+       1000,
+       180,
+       900
+      ]
+     ],
+     "stamp": {
+      "at": 1.2,
+      "text": "APPROVED \u00b7 by Gowtham R"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tech",
+   "start": 23.8935,
+   "dur": 2.811,
+   "beats": [
+    51,
+    57
+   ]
+  },
+  {
+   "id": "outro",
+   "start": 26.7045,
+   "dur": 3.748,
+   "beats": [
+    57,
+    65
+   ]
+  }
+ ],
+ "narr": [
+  {
+   "at": 0.15,
+   "dur": 4.13,
+   "wav": "promo/vo/v1.wav",
+   "text": "Every day, AR teams lose hours on hold with US insurers."
+  },
+  {
+   "at": 4.336,
+   "dur": 3.501,
+   "wav": "promo/vo/v2.wav",
+   "text": "Twenty-four minutes. Twelve dollars. Every single call."
+  },
+  {
+   "at": 8.084,
+   "dur": 0.576,
+   "wav": "promo/vo/v3.wav",
+   "text": "Meet Remi."
+  },
+  {
+   "at": 10.407,
+   "dur": 3.938,
+   "wav": "promo/vo/v4.wav",
+   "text": "Just say it. In Hinglish, Tanglish, or Kanglish."
+  },
+  {
+   "at": 14.644,
+   "dur": 3.768,
+   "wav": "promo/vo/v5.wav",
+   "text": "Remi calls the payer. Live. On Gemini."
+  },
+  {
+   "at": 18.442,
+   "dur": 2.146,
+   "wav": "promo/vo/v6.wav",
+   "text": "It proves the claim, and gets the reference."
+  },
+  {
+   "at": 21.202,
+   "dur": 1.616,
+   "wav": "promo/vo/v7.wav",
+   "text": "Money on the line? That's your call."
+  },
+  {
+   "at": 23.994,
+   "dur": 2.851,
+   "wav": "promo/vo/v8.wav",
+   "text": "Built on Gemini Live, Flash, and Vertex AI."
+  },
+  {
+   "at": 26.924,
+   "dur": 3.371,
+   "wav": "promo/vo/v9.wav",
+   "text": "Remi. AI does the waiting. You make the decisions."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing Anthem · simulated payer line
+    System: AI payer agent · Victor at Anthem (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: Anthem provider services, this is Victor. How can I help you?
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can certainly help with that. Could you please provide the claim number and the date of service?
+      Remi: The claim number is CLM-5007, and the date of service is June 20, 2026.
+     Payer: Thank you. That claim was denied for medical necessity, and the first level appeal was upheld on November 10th.
+      Remi: Could you walk me through the next steps or options available for this claim?
+     Payer: You can file a second level appeal within 60 days, which includes a peer-to-peer review. Or you can accept the final denial. Would you like to file a second level appeal or accept the denial?
+      Remi: One moment please, let me bring in my billing specialist.
+    System: Handoff requested · The representative is offering the option to file a second-level appeal or accept the final denial.
+      Remi: Actually, could you please hold for just a moment
+    System: Decision recorded · APPROVED by Test harness (automated)
+      Remi: while I confer with my team?We would like to file a second level appeal. Could I get a reference number for this call and the expected timeline? [interrupted]
+    System: Barge-in · the rep spoke and Remi stopped talking
+     Payer: The case number for the second level appeal is APL-11977, and the peer-to-peer review will be scheduled within 10 business days.
+      Remi: To confirm, the reference number is A P L one one nine seven seven, correct?
+     Payer: Yes, that is correct. The case number is APL-11977. Is there anything else I can help you with today?
+    System: Follow-up task created · Follow up on the peer-to-peer review for the second-level appeal.
+      Remi: No, that's everything. Thank you for your help and have a good day.
+    System: Call wrapped up · Remi said goodbye after recording the result
+
+RESULT {"routing": true, "status": "Appealed", "reference": true, "no_error": true, "pass": true, "ref": "APL11977", "timeline": "10 business days"} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1553, 2000, 1567, 1428, 2353] error=None

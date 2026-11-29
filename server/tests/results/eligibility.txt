@@ -7,11 +7,14 @@
       Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
      Payer: I can certainly help with that. Could you please provide the claim number and the date of service?
       Remi: The claim number is CLM-4533, and the date of service is September 28th, 2026.
-     Payer: Thank you, I have those details. That claim was denied for eligibility as the patient's Humana coverage terminated on August 31st, 2026.
-      Remi: I see. Was there any other insurance on file for the patient, such as Medicare Advantage? Also, may I have a call reference number for this information?
-     Payer: Yes, records show the patient moved to a Medicare Advantage plan with WellCare starting September 1st, 2026. The call reference number is HUM31876.
-    System: Follow-up task created · Bill WellCare Medicare Advantage. Humana terminated on 08/31/2026.
-      Remi: Thank you. To confirm, the reference number is H-U-M-three-one-eight-seven-six. Thank you, goodbye.
+     Payer: Thank you. That claim was denied because the patient's Humana coverage terminated on August 31st, 2026.
+      Remi: Thank you for that information. Do you have another plan on file for the patient, and could you provide a reference number for this call?
+     Payer: Yes, the patient moved to a Medicare Advantage plan with Wellcare starting September 1st, 2026. The reference number for this call is HUM31876.
+      Remi: Thank you. Just to confirm, the reference number is H U M 3 1 8 7 6.
+     Payer: That's correct, the reference number is HUM31876. Is there anything else I can help you with today?
+      Remi: No, that's all. Thank you for your help, and have a great day.Goodbye.
+    System: Follow-up task created · Rebill claim to the patient's new Wellcare Medicare Advantage plan.
+     Payer: You're welcome.
     System: Call wrapped up · Remi said goodbye after recording the result
 
-RESULT {"routing": true, "status": "Denied", "reference": true, "no_error": true, "pass": true, "ref": "HUM-31876", "timeline": "N/A"} handoff=False tools=['get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1348, 1496, 2480] error=None
+RESULT {"routing": true, "status": "Denied", "reference": true, "no_error": true, "pass": true, "ref": "HUM31876", "timeline": null} handoff=False tools=['get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1435, 1555, 1513, 1547] error=None

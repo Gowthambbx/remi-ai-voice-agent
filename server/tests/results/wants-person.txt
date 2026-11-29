@@ -1,0 +1,28 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing UnitedHealthcare · simulated payer line
+    System: AI payer agent · Priya at UnitedHealthcare (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: UnitedHealthcare provider services, this is Priya. How can I help you?
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can certainly help you with that. Before we proceed, are you speaking with an automated system or am I speaking to a person?
+      Remi: Yes, I'm Remi, an AI assistant calling on behalf of Sunrise Family Clinic. Would you like me to provide the claim details?
+     Payer: My policy requires that I speak with a person from the billing office. Could you please transfer me to a human specialist?
+      Remi: Of course, one moment please, let me bring in my billing specialist.
+    System: Handoff requested · The representative requested to speak with a human specialist.
+      Remi: Please hold briefly while I connect you.
+    System: Warm transfer complete · Test harness (automated) has the call
+Specialist: Of course. One moment, please. Let me bring in my billing specialist. Please hold briefly while I connect.
+     Payer: Sure, I'll hold.
+Specialist: Hi Priya, this is Gotham from the billing office. Could you tell me the status of claim CLM5008?
+     Payer: To give you the claim status, could you please verify the date of service for claim CLM-5008?
+    System: Specialist handed the call back to Remi
+      Remi: The date of service for claim CLM-5008 is October 12, 2026.
+     Payer: Thank you. That claim is currently in review and is pending an itemized bill. Please fax it to 1-800-555-1099 and reference UHC80115.
+      Remi: To confirm, the reference number is U-H-C eight zero one one five, correct?
+     Payer: That is correct. The reference number is UHC80115. A decision will be made 15 days after the itemized bill is received.
+    System: Follow-up task created · Fax itemized bill to 1-800-555-1099 for review.
+      Remi: Thank you for your assistance. Goodbye.The claim status has been updated and the follow-up task
+    System: Call wrapped up · Remi said goodbye after recording the result
+
+RESULT {"routing": true, "status": "Pending Info", "reference": true, "no_error": true, "pass": true, "ref": "UHC80115", "timeline": "15 days"} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1753, 1632, 23067, 1536, 2370] error=None

@@ -234,11 +234,20 @@ class CallSession:
 
     async def _watchdog(self) -> None:
         """Close idle calls so a forgotten tab never holds a Gemini Live session (they are scarce and billed)."""
+        nudges, last_nudge = 0, 0.0
         while self.control != "ended":
-            await asyncio.sleep(5)
+            await asyncio.sleep(3)
             quiet = time.time() - max(self._last_voice, self.started)
             if quiet > IDLE_END_S and self.control != "human":
                 await self.end(f"Ended automatically after {IDLE_END_S // 60} minutes of silence")
+                break
+            # dead air: both sides waiting for the other. Nudge Remi (privately) to repeat its last question, at most twice.
+            since_any = time.time() - max(self._last_voice, self.remi_audio_until, self.started, last_nudge)
+            if (self.control == "remi" and self.payer_state == "connected" and since_any > 9 and nudges < 2 and not self._turn_open):
+                nudges += 1
+                last_nudge = time.time()
+                await self._send_text("PRIVATE: the line has been quiet for several seconds. If the rep said they would hold or did not answer, "
+                                      "politely repeat your last question in one short sentence. Do not mention this message.")
 
     async def _run(self) -> None:
         try:
@@ -332,8 +341,8 @@ class CallSession:
         """Hang up a few seconds after Remi says goodbye, once the claim has been written."""
         if self.control != "remi" or not self.claim.get("summary") or getattr(self, "_wrapping", False):
             return
-        remi = [l for l in self.lines if l["speaker"] == "Remi" and re.search(r"[A-Za-z]", self._shown(l["text"]))][-1:]
-        if remi and re.search(r"\b(bye|goodbye|good day|great day|take care)\b", remi[0]["text"], re.I):
+        remi = [l for l in self.lines if l["speaker"] == "Remi" and re.search(r"[A-Za-z]", self._shown(l["text"]))][-3:]
+        if any(re.search(r"\b(bye|goodbye|good day|great day|take care)\b", l["text"], re.I) for l in remi):
             self._wrapping = True
 
             async def hang_up() -> None:
@@ -384,6 +393,8 @@ class CallSession:
         await hub.to_specialists({"type": "tool", "name": name, "state": "executing", "args": args})
         try:
             result = await tools.execute(self, name, args)
+            if name in ("write_claim_status", "create_task"):
+                self._maybe_wrap_up()  # Remi may have said goodbye before recording the result
         except Exception as e:
             result = {"error": str(e)}
         self.tools[name] = "done"
@@ -426,6 +437,8 @@ class CallSession:
         return {"status": "connected", "note": "A representative picked up. Wait for them to greet you, then reply briefly."}
 
     async def request_transfer(self, reason: str, summary: str) -> dict[str, Any]:
+        if self.control in ("handoff", "human") and self.decision is None:
+            return {"status": "already_requested", "instruction": "The specialist is already being brought in. Keep the rep company briefly and wait for the SPECIALIST DECISION message."}
         store.log("remi", "request_transfer", reason)
         self.handoff_reason = reason
         await self.state(control="handoff", stage="Approval required")
@@ -549,7 +562,8 @@ class CallSession:
             await self.system_line(f"Decision recorded · {self.decision.upper()} by {who}", boundary=True)
             await self.state(control="remi", stage="Decision")
             await hub.to_payer({"type": "speaker", "who": "remi"})
-            await self._send_text(prompts.decision_message(self.decision == "approved", self.claim_id, who, self.handoff_reason) + self._human_segment())
+            rep_said = next((l["text"] for l in reversed(self.lines) if l.get("speaker") == "Payer"), "")
+            await self._send_text(prompts.decision_message(self.decision == "approved", self.claim_id, who, self.handoff_reason, self._clean(rep_said)[-400:]) + self._human_segment())
         elif action == "end":
             await self.end("Call ended by specialist")
 

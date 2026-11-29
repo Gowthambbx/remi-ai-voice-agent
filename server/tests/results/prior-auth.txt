@@ -5,19 +5,24 @@
     System: Payer line answered · representative on the call
      Payer: BCBS Texas provider services, this is Derek. How can I help you?
       Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
-     Payer: I can certainly help with that. To get started, may I please have the claim number and the patient's date of birth?
-      Remi: The claim number is CLM-4548, and the patient's date of birth is December 1st, 1969.
-     Payer: Thank you for that information. That claim is currently denied for no prior authorization. But we can open a retro authorization. Do you want me to open a retro authorization? You'd be agreeing that if it's denied, the $1,780 is written off.
+     Payer: Hi, Reenie, I can help with that.
+      Remi: I'm checking on the status of claim number C L M dash four five four eight.
+     Payer: I can check that for you. Could you please confirm the date of service for claim CLM4548?
+      Remi: The date of service for that claim is October first, twenty twenty-six.
+     Payer: Thank you. Claim CLM4548 for October 1st, 2026 is denied because there is no prior authorization on file.
+      Remi: Could you walk me through the options to resolve this?
+     Payer: We can try a retro authorization. Do you want me to open a retro authorization? You'd be agreeing that if it's denied, the $1,780 is written off.
       Remi: One moment please, let me bring in my billing specialist.
-    System: Handoff requested · The payer is asking to open a retro-authorization with the condition that the claim will be written off if denied, which requires a specialist decision.
-      Remi: Could you please hold for a brief moment?
-    System: Decision recorded · APPROVED by Gowtham R
-      Remi: Yes, we accept opening a retro-authorization under those conditions. Could you please provide the reference number and the expected timeline?
-     Payer: Certainly. The case number is RA60442. And we'll have a decision in 10 business days. Please fax the clinical notes to 1-800-555-0142.
-      Remi: Thanks. To confirm, the reference number is R A six zero four four two, and I'll fax the clinical notes right away. Have a great day.Goodbye.
-    System: Follow-up task created · Fax clinical notes to 1-800-555-0142 for retro-authorization case RA60442.
-     Payer: That is
-      Remi: I've updated the claim
+    System: Handoff requested · Rep offers retro-authorization but requires agreement to absorb a write-off if denied, which is a financial decision for the specialist.
+      Remi: Could you please hold briefly while
+    System: Decision recorded · APPROVED by Test harness (automated)
+      Remi: I consult with my specialist?Yes, we would like to proceed with opening a retro-authorization. Could you please provide a reference number and the timeline for this request? [interrupted]
+    System: Barge-in · the rep spoke and Remi stopped talking
+     Payer: Sure, I'll hold.
+      Remi: I'll hold while you process the request.
+     Payer: The retro auth case number is RA60442. You'll have a decision in 10 business days. Please fax the clinical notes to 1-800-555-0142.
+      Remi: Thank you. Just to confirm, the reference number is R A six zero four four two.Thank you, Derek. Have a great day.
+    System: Follow-up task created · Follow up on retro-authorization decision (Ref: RA60442). Ensure clinical notes were faxed to 1-800-555-0142.
     System: Call wrapped up · Remi said goodbye after recording the result
 
-RESULT {"routing": true, "status": "Pending Info", "reference": true, "no_error": true, "pass": true, "ref": "RA60442", "timeline": "10 business days"} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1557, 1565, 2357] error=None
+RESULT {"routing": true, "status": "Appealed", "reference": true, "no_error": true, "pass": true, "ref": "RA60442", "timeline": "10 business days"} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1892, 1696, 1347, 1888, 1672] error=None

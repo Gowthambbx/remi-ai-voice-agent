@@ -167,7 +167,9 @@ async def start_call(body: StartCall):
         raise HTTPException(404, "claim not found")
     if hub.call and hub.call.control != "ended":
         if hub.call.locked_to and hub.call.locked_to != body.lock:
-            raise HTTPException(409, "An automated test call is running. Wait until it ends (about 2 minutes).")
+            if hub.call.locked_to == "suite":
+                raise HTTPException(409, "An automated test call is running. Wait until it ends (about 2 minutes).")
+            raise HTTPException(409, "Someone else is on a live call right now. You can watch it here; start your own call when it ends (about 2 minutes).")
         await hub.call.end("Replaced by a new call")
     if body.reset:
         store.reset_claim(body.claim_id)
@@ -211,7 +213,9 @@ async def ws_specialist(ws: WebSocket):
                 data = json.loads(msg["text"])
                 if data.get("type") == "control" and hub.call:
                     if locked:
-                        await peer.send_json({"type": "error", "message": "An automated test call is running. You can watch it, but the controls are locked until it ends."})
+                        msg_ = ("An automated test call is running. You can watch it, but the controls are locked until it ends." if hub.call.locked_to == "suite"
+                                else "This call was started by someone else. You can watch and listen, but only they can control it.")
+                        await peer.send_json({"type": "error", "message": msg_})
                     else:
                         who = "Test harness (automated)" if peer.client == "suite" else "Gowtham R"
                         await hub.call.control_action(data.get("action", ""), who)

@@ -11,6 +11,8 @@
 
 **Live demo passcode: `supernova-8170`** · open in Chrome, allow the microphone, and click **Live** in the top bar
 
+*One live call at a time: if someone else is already on a call you can watch it live, and start your own when it ends (about 2 minutes).*
+
 Team SUPERNOVA · Build with Google Gemini
 
 </div>
@@ -44,9 +46,41 @@ AR specialists in India spend hours every day on hold with US insurance companie
 </tr>
 </table>
 
+## Impact
+
+Estimates for one claim-status call. The method and sources are below each table, so every number can be checked.
+
+| | Manual call today | With Remi |
+|---|---|---|
+| Specialist time per call | **~24 min** on the phone, mostly on hold | **0 min** when Remi finishes alone; **under 1 min** when a decision is needed (14 s from handoff to approval in the recorded demo call) |
+| Specialist time saved | | **~22–24 min per call** |
+| Calls one specialist can cover per 8-hour day | **~20** (480 ÷ 24) | **~200+**: the specialist only reviews notes and makes decisions (about 2 min per call on average); Remi does the talking and the waiting |
+| Notes typed by hand | Every call | None: Remi writes the status, reference, follow-up task and call note |
+
+<sub>24 minutes per manual claim-status call is from the 2023 CAQH Index (as summarised by UHIN). "200+" assumes about half of calls need a 1-minute decision and every call gets a 1-minute review; it is a planning estimate, not a measured result.</sub>
+
+### Cost per call
+
+Gemini Live is billed on audio streamed in and out. At the Live API audio list prices we used in our cost model ($0.005 per minute in, $0.018 per minute out) and **₹88 per US$** (approximate):
+
+| Per 24-minute payer call | US$ | ₹ | ₹ per call-minute |
+|---|---|---|---|
+| Remi streams the whole call, hold included (24 min in, 3 min speaking) | $0.17 | **~₹15** | **~₹0.64** |
+| Remi pauses streaming during hold music (about 6 min of talk in, 3 min out) | $0.08 | **~₹7** | **~₹0.31** |
+| Whisper, voice command and call note (Gemini Flash + TTS) | < $0.01 | < ₹1 | – |
+| Phone line to the US (telephony at about $0.014/min) | $0.34 | ~₹30 | ~₹1.2 |
+
+So the AI itself costs about **₹0.3–0.6 per call-minute**. Including a US phone line, the total is about **₹1.5–1.9 per minute**, inside the **₹1–2 per minute** the Indian market expects. For comparison, 24 minutes of an AR specialist's time at about ₹30,000 a month costs roughly ₹65–70. These are list-price estimates; check current Vertex AI pricing for `gemini-3.8-live` before using them for a business case.
+
+### Response time
+
+Remi answers about **1.5 s** after the rep stops talking (median 1.57 s, 90% of turns under 2.3 s in the latest full test run). That figure is measured from the rep's last sound to Remi's first sound, and it includes a **deliberate 0.8 s end-of-turn wait** (`SILENCE_MS` in `server/call_session.py`). Without that wait, Remi talked over reps who paused mid-sentence while reading a number. Gemini's own response after the wait is about 0.5–0.9 s. On a phone call to a payer, where reps pause, look things up and put callers on hold, this feels natural.
+
+To get closer to 1 second, we would shorten that wait to about 0.5 s with smarter end-of-turn detection, and split the single system prompt into smaller per-stage prompts (verification, status, decision, wrap-up). Smaller prompts also lower the cost per turn.
+
 ## Highlights
 
-- **Real-time voice** with **Gemini Live** (`gemini-3.8-live`) on Vertex AI: barge-in, natural turn-taking, about 1.5 s response time.
+- **Real-time voice** with **Gemini Live** (`gemini-3.8-live`) on Vertex AI: barge-in, natural turn-taking, about 1.5 s per turn (see [Response time](#response-time)).
 - **Voice commands in Indian languages.** The specialist says *"Remi, Aetna ka timely filing denied claim hai, CLM 4471. Unko call karke status check karo"*. Gemini Flash understands it, finds the claim and Remi dials.
 - **An AI payer to call.** A second Gemini Live agent plays the insurance rep from a persona and a fixed set of facts, so every scenario is a real, unscripted conversation. A person can also play the rep from a browser tab.
 - **Agentic tools with guardrails.** Only six declared tools can touch data: `get_claim`, `lookup_playbook`, `dial_payer`, `write_claim_status`, `create_task`, `request_transfer`. Money statuses are rejected unless a specialist approved them.
@@ -175,6 +209,22 @@ cd server
 python tests/run_suite.py                     # all scenarios
 python tests/run_suite.py underpaid recoupment # just these
 ```
+
+### Latest results
+
+Every run is a real Gemini Live conversation with the AI payer, so wording varies between runs. A scenario passes only if Remi routes it correctly (hands off or finishes alone), records the expected status **and** the exact reference number, with no errors.
+
+| Run | Passed | Correct routing | Routine calls finished alone | Reply latency (median, range) |
+|---|---|---|---|---|
+| Final full run, all 13 scenarios ([summary](server/tests/results/summary.md)) | **11 / 13** | **13 / 13** | **6 / 6** | 1.57 s median, 90% of 78 turns under 2.3 s (one 23 s outlier: the recoupment stall described below) |
+| Re-check of the two failures after fixing them ([summary](server/tests/results/recheck-after-fixes/summary.md)) | **2 / 2** | 2 / 2 | – | 1.51 s (1.4–1.6 s) |
+
+What the two failures in the full run were, and what we changed:
+
+- **Underpayment:** Remi handled the negotiation correctly but heard the reference as ADJ-77144 instead of ADJ-77104 (one digit, over a voice line). Remi already reads every reference back digit by digit so a human rep can correct it; the re-check recorded ADJ77104.
+- **Recoupment:** the outcome and reference were right, but Remi asked for the specialist several times while waiting and said goodbye before writing the claim, so the call did not hang up by itself. Handoffs now fire once, and the hang-up also triggers after the claim is written.
+
+Earlier runs also surfaced, and we fixed: Remi claiming to be a person when a rep asked if it was automated (Remi now always says it is an AI assistant and offers a person); relaying both options of a two-option offer; handing off before the rep had stated the options; and treating a case number as something other than a reference.
 
 ## The demo video
 

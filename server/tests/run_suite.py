@@ -6,6 +6,7 @@ No arguments = every scenario. Writes tests/results/<id>.txt and tests/results/s
 The harness plays the human specialist: on a handoff it clicks Approve; for the "rep wants a person"
 scenario it takes over, speaks with a synthetic voice, then hands the call back to Remi.
 """
+import os
 import asyncio, json, re, sys, time, urllib.request
 from pathlib import Path
 
@@ -16,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from payer_sim import SCENARIOS, synth  # noqa: E402
 
 BASE = "localhost:8000"
-OUT = Path(__file__).parent / "results"
+OUT = Path(os.environ.get("REMI_RESULTS") or Path(__file__).parent / "results")
 
 # what a correct call ends with: (should hand off?, acceptable statuses, reference that must be captured)
 EXPECT = {
@@ -162,7 +163,8 @@ async def main(ids: list[str]) -> None:
     md.append("")
     md.append(f"Passed {sum(s['pass'] for _, s in rows)}/{len(rows)} · correct routing {sum(s['routing'] for _, s in rows)}/{len(rows)} · "
               f"routine calls finished alone {sum(1 for r, s in auto if not r['handoff'] and s['pass'])}/{len(auto)} · "
-              f"median reply latency {sorted(lat)[len(lat)//2] if lat else '-'} ms")
+              f"reply latency median {sorted(lat)[len(lat)//2] if lat else '-'} ms (range {min(lat) if lat else '-'}–{max(lat) if lat else '-'} ms, "
+              f"measured from the rep's last sound to Remi's first sound, including the 0.8 s end-of-turn wait)")
     (OUT / "summary.md").write_text("\n".join(md), encoding="utf-8")
     print("\n" + "\n".join(md), flush=True)
 

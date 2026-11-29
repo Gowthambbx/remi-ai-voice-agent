@@ -1,0 +1,21 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing Cigna · simulated payer line
+    System: AI payer agent · Marcus at Cigna (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: Cigna provider services, this is Marcus. How can I help you? Your call reference number is CR-44190.
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can certainly help you with that. Could you please provide the claim number and the date of service?
+      Remi: The claim number is CLM-4502, and the date of service is September 5th, 2026.
+     Payer: Thank you. To verify the account, can you please provide the patient's date of birth?
+      Remi: The patient's date of birth is July 30th, 1991.
+     Payer: That matches perfectly. That claim was denied because the referring provider NPI was missing on the claim form.
+      Remi: Thank you for that information. Can we resubmit the claim electronically with the missing NPI, and could you confirm the expected turnaround time for the review?
+     Payer: Yes, you can send a corrected claim electronically with the referring provider NPI. No appeal is needed and the turnaround time is about 30 days.
+      Remi: And just to confirm, the reference number for this call is CR-four four one nine zero?
+     Payer: Yes, that's correct. The reference number is CR-44190.
+    System: Follow-up task created · Resubmit corrected claim with the missing referring provider NPI.
+      Remi: Thank you for your help. Have a great day.
+    System: Call wrapped up · Remi said goodbye after recording the result
+
+RESULT {"routing": true, "status": "Pending Info", "reference": true, "no_error": true, "pass": true, "ref": "CR-44190", "timeline": "30 days"} handoff=False tools=['get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1448, 1640, 1530, 1535, 2851] error=None

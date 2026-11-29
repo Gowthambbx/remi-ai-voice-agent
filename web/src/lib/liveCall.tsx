@@ -7,6 +7,16 @@ import { CallNote, Control, Ctx, Lang, Line, LiveExtras, LiveWhisper, Scenario, 
 
 const initialTools = () => Object.fromEntries(TOOLS.map((t) => [t.name, "pending" as ToolState]));
 
+// One id per browser: the call you start is locked to it, so a second evaluator can watch but not take over or replace it.
+const CLIENT_ID = (() => {
+  let id = localStorage.getItem("remi.client");
+  if (!id) {
+    id = "web-" + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem("remi.client", id);
+  }
+  return id;
+})();
+
 export function LiveCallProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<LiveExtras["status"]>("connecting");
   const [callId, setCallId] = useState<string | null>(null);
@@ -129,7 +139,7 @@ export function LiveCallProvider({ children }: { children: ReactNode }) {
     player.current.setVolume(0);
 
     const connect = () => {
-      const s = new WebSocket(wsUrl("/ws/specialist"));
+      const s = new WebSocket(wsUrl(`/ws/specialist?client=${CLIENT_ID}`));
       s.binaryType = "arraybuffer";
       ws.current = s;
       s.onopen = () => setStatus("ready");
@@ -241,10 +251,13 @@ export function LiveCallProvider({ children }: { children: ReactNode }) {
       setPayerMode(opts.payer);
       setError(null);
       try {
-        const r = await fetch("/api/calls", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payer: opts.payer, scenario: opts.scenario, claim_id: "CLM-4471" }) });
-        if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+        const r = await fetch("/api/calls", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payer: opts.payer, scenario: opts.scenario, claim_id: "CLM-4471", lock: CLIENT_ID }) });
+        if (!r.ok) {
+          const detail = await r.json().then((j) => j.detail).catch(() => null);
+          throw new Error(detail || `Error ${r.status}`);
+        }
       } catch (err) {
-        setError(`Could not start the call: ${String(err)}`);
+        setError((err as Error).message || String(err));
       }
     },
     [resetCall],

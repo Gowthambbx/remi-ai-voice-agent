@@ -8,8 +8,10 @@ from playwright.async_api import async_playwright
 
 FPS = 30
 FF = imageio_ffmpeg.get_ffmpeg_exe()
-URL = "file:///" + os.path.abspath("compose/index.html").replace("\\", "/")
-TOTAL = json.load(open("timeline.json"))["total"]
+COMP = os.environ.get("COMP", "compose")
+URL = "file:///" + os.path.abspath(f"{COMP}/index.html").replace("\\", "/")
+TOTAL = json.load(open(os.environ.get("TLJSON") or (f"{COMP}/timeline.json" if COMP != "compose" else "timeline.json")))["total"]
+STILL = os.environ.get("STILL", "v3")
 
 
 async def page_for(pw):
@@ -25,7 +27,7 @@ async def stills(ts):
         b, p = await page_for(pw)
         for t in ts:
             await p.evaluate(f"renderAt({t})")
-            await p.screenshot(path=f"raw/v3_{t:05.1f}.jpg", type="jpeg", quality=90)
+            await p.screenshot(path=f"raw/{STILL}_{t:05.1f}.jpg", type="jpeg", quality=90)
             print("still", t)
         await b.close()
 

@@ -5,19 +5,19 @@
     System: Payer line answered · representative on the call
      Payer: Cigna provider services, this is Janelle. How can I help you?
       Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
-     Payer: I can help with that. To get started, could you provide the claim number and the date of service?
-      Remi: The claim number is CLM-5001, and the date of service is 2026-08-12.
-     Payer: Thank you. Claim CLM-5001 was paid $410 on October 2nd, 2026.
-      Remi: I see the payment of $410. Could you provide the check or EFT number associated with that payment, please?
-     Payer: I'm sorry, I don't have that information available on my end.
+     Payer: I can help with that. To get started, could you please provide the claim number and date of service?
+      Remi: The claim number is CLM-5001, and the date of service is August 12, 2026.
+     Payer: Thank you. I show claim CLM-5001 was paid $410 on October 2nd, 2026.
+      Remi: The billed amount and the Cigna contract rate for this CPT code is $640. Since the payment was $410, how can we resolve the $230 difference?
+     Payer: Our system used an old fee schedule, so it was underpaid by $230. I can approve an adjustment of $180 right now. Or you can file a formal dispute for the full $230. Which would you like?
       Remi: One moment please, let me bring in my billing specialist.
-    System: Handoff requested · The claim shows a payment of 410 dollars, but the contract rate is 640 dollars, so I need a specialist for the underpayment.
-      Remi: This might take just a moment, so please
-    System: Decision recorded · APPROVED by Gowtham R
-      Remi: bear with me while I consultWe accept the payment amount and will file a formal dispute for the underpayment, so could you please provide the reference number and the expected timeline? [interrupted]
-    System: Barge-in · the rep spoke and Remi stopped talking
-     Payer: Sure, I'll hold.
-      Remi: I'm holding for the details.
-    System: Ended automatically after 2 minutes of silence
+    System: Handoff requested · The payer offered an immediate $180 adjustment or a formal dispute for the full $230 underpayment, which requires a specialist decision.
+      Remi: The user is asking me to wait for instructions from the billing specialist
+    System: Decision recorded · APPROVED by Test harness (automated)
+      Remi: We will accept the adjustment of $180 right now. Could I please get the reference number for this call and the expected timeline?
+     Payer: The reference number is ADJ77144. And it will be paid within 14 days.
+      Remi: To confirm, the reference number is A-D-J-7-7-1-4-4. Thank you so much for your help. Have a great day.
+    System: Follow-up task created · Monitor for receipt of $180 adjustment payment.
+    System: Call wrapped up · Remi said goodbye after recording the result
 
-RESULT {"routing": true, "status": null, "reference": false, "no_error": true, "pass": false, "ref": null, "timeline": null} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer'] latency=[1660, 1438, 1659, 1521] error=None
+RESULT {"routing": true, "status": "Adjusted", "reference": false, "no_error": true, "pass": false, "ref": "ADJ77144", "timeline": "14 days"} handoff=True tools=['get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1361, 1555, 2236, 1546] error=None

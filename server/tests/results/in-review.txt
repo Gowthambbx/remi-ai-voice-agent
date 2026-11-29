@@ -1,0 +1,19 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing UnitedHealthcare · simulated payer line
+    System: AI payer agent · Priya at UnitedHealthcare (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: UnitedHealthcare provider services, this is Priya. How can I help you?
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can help with that. To get started, could you please provide the claim number and the patient's date of birth?
+      Remi: The claim number is CLM-4519, and the patient's date of birth is November 2nd, 1977.
+     Payer: Thank you. I have those details verified. This claim is currently in review pending a medical record review.
+      Remi: Could I get a reference number for this call?
+     Payer: Certainly. The reference number for this call is UHC77302.
+      Remi: Thank you. Just to confirm, that's U H C seven seven three zero two?
+     Payer: That's correct, UHC77302. You can expect a decision within 21 days.
+    System: Follow-up task created · Follow up on medical record review for claim status.
+      Remi: Thank you. Have a great day.
+    System: Call wrapped up · Remi said goodbye after recording the result
+
+RESULT {"routing": true, "status": "In Review", "reference": true, "no_error": true, "pass": true, "ref": "UHC77302", "timeline": "21 days"} handoff=False tools=['get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1554, 1422, 1517, 2385] error=None

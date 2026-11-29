@@ -37,3 +37,4 @@ manual/remi-logo.svg
 .env.*
 *.pem
 *credentials*.json
+video/promo/vo/

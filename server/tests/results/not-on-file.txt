@@ -1,7 +1,19 @@
     System: Connecting to Gemini Live · gemini-3.8-live
     System: Gemini Live connected · Remi is preparing the call
-    System: Dialing UnitedHealthcare · simulated payer line
-    System: Replaced by a new call
-    System: AI payer agent · Monique at UnitedHealthcare (Gemini voice, synthetic scenario)
+    System: Dialing Humana · simulated payer line
+    System: AI payer agent · Tasha at Humana (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: Humana provider services, this is Tasha. How can I help you?
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can certainly help with that. To get started, could you please provide the claim number and the date of service?
+      Remi: The claim number is CLM-5004, and the date of service is September 15th, 2026.
+     Payer: I'm not seeing that claim number in our system. May I please have the member ID and the patient's date of birth to look it up?
+      Remi: The member ID is H777012345, and the patient's date of birth is August 8th, 1988.
+     Payer: I found the member, but the correct ID ends in 54 instead of 45. Because of this, the claim was rejected at intake and never entered processing.
+      Remi: Understood. We will resubmit the claim with the corrected member ID. What do we need to do to get this processed, and could I please get a reference number for this call?
+     Payer: Just resubmit the corrected claim with member ID H77712354. Your reference number for this call is HUM40227. Do you need any other information today?
+      Remi: Just to confirm, the reference number is H-U-M-4-0-2-2-7. Thank you for your help, Tasha. Goodbye.
+    System: Follow-up task created · Resubmit claim CLM-5004 with corrected member ID ending in 54.
+    System: Call wrapped up · Remi said goodbye after recording the result
 
-RESULT {"routing": true, "status": null, "reference": false, "no_error": true, "pass": false, "ref": null, "timeline": null} handoff=False tools=['get_claim', 'lookup_playbook', 'get_claim'] latency=[] error=None
+RESULT {"routing": true, "status": "Pending Info", "reference": true, "no_error": true, "pass": true, "ref": "HUM40227", "timeline": "14 days"} handoff=False tools=['get_claim', 'lookup_playbook', 'dial_payer', 'write_claim_status', 'create_task'] latency=[1522, 1778, 1538, 1569] error=None
