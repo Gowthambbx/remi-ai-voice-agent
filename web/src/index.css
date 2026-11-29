@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-bg: #080b14;
+  --color-bg-2: #0d1220;
+  --color-surface: #131a2b;
+  --color-surface-2: #182035;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+
+  --color-accent: #8275ff;
+  --color-accent-2: #4da3ff;
+  --color-ok: #39d6a0;
+  --color-warn: #f5b95c;
+  --color-crit: #ff647c;
+
+  --color-fg: #f4f6fc;
+  --color-fg-2: #929bb0;
+  --color-fg-3: #626b82;
+
+  --color-ink: #ffffff; /* overlays: white tints on dark, dark tints on light */
+  --color-pop: #0f1424; /* menus, toasts, popovers */
+  --color-side: #0a0e19; /* sidebar */
+  --color-warnbg: #1a150c; /* approval alert */
+  --color-accent-soft: #b3abff;
+  --color-blue-soft: #8cc4ff;
+
+  --radius-card: 10px;
+}
+
+/* ---------- Light mode ---------- */
+html.light {
+  color-scheme: light;
+  --color-bg: #f4f6fb;
+  --color-bg-2: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef1f7;
+  --color-line: rgb(15 23 42 / 0.09);
+  --color-line-2: rgb(15 23 42 / 0.17);
+  --color-fg: #0d1324;
+  --color-fg-2: #4a5468;
+  --color-fg-3: #7a8399;
+  --color-accent: #6a5cf6;
+  --color-accent-2: #2f86e8;
+  --color-ok: #12a679;
+  --color-warn: #c27a12;
+  --color-crit: #e0405a;
+  --color-ink: #0b1020;
+  --color-pop: #ffffff;
+  --color-side: #ffffff;
+  --color-warnbg: #fff6e5;
+  --color-accent-soft: #5546e0;
+  --color-blue-soft: #1f6fd1;
+}
+html.light .atmosphere {
+  background:
+    radial-gradient(1200px 600px at 18% -10%, rgb(106 92 246 / 0.08), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(47 134 232 / 0.06), transparent 60%),
+    var(--color-bg);
+}
+html.light .grid-bg {
+  background-image:
+    linear-gradient(rgb(15 23 42 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 23 42 / 0.04) 1px, transparent 1px);
+}
+html.light .scroll-thin { scrollbar-color: rgb(15 23 42 / 0.18) transparent; }
+html.light .scroll-thin::-webkit-scrollbar-thumb { background: rgb(15 23 42 / 0.16); }
+html.light mark.fact { background: rgb(106 92 246 / 0.12); color: #4a3fd0; box-shadow: inset 0 -1px 0 rgb(106 92 246 / 0.45); }
+html.light mark.fact-ok { background: rgb(18 166 121 / 0.12); color: #0b7a58; box-shadow: inset 0 -1px 0 rgb(18 166 121 / 0.45); }
+html.light mark.fact-warn { background: rgb(194 122 18 / 0.12); color: #8a5608; box-shadow: inset 0 -1px 0 rgb(194 122 18 / 0.45); }
+html.light ::selection { background: rgb(106 92 246 / 0.22); }
+html { transition: background-color 0.2s ease; }
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(130 117 255 / 0.35);
+}
+
+/* Restrained atmospheric light behind the app */
+.atmosphere {
+  background:
+    radial-gradient(1200px 600px at 18% -10%, rgb(130 117 255 / 0.07), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(77 163 255 / 0.05), transparent 60%),
+    var(--color-bg);
+}
+
+.label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-fg-3);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.card {
+  background: var(--color-bg-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.card-raised {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 6px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+    opacity: 0.75;
+  }
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+mark.fact {
+  background: rgb(130 117 255 / 0.16);
+  color: #c9c3ff;
+  border-radius: 4px;
+  padding: 0 4px;
+  box-shadow: inset 0 -1px 0 rgb(130 117 255 / 0.5);
+}
+mark.fact-ok {
+  background: rgb(57 214 160 / 0.12);
+  color: #8ff0cb;
+  box-shadow: inset 0 -1px 0 rgb(57 214 160 / 0.45);
+}
+mark.fact-warn {
+  background: rgb(245 185 92 / 0.12);
+  color: #ffd9a0;
+  box-shadow: inset 0 -1px 0 rgb(245 185 92 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,14 @@
+.gcloudignore
+.git
+.venv/
+**/__pycache__/
+web/node_modules/
+web/dist/
+server/tests/
+server/assets/whisper/
+*.py[cod]
+live_probe.py
+probe_tools.py
+test_gemini.py
+start-remi.ps1
+video/

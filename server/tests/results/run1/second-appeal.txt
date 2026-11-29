@@ -1,0 +1,25 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing Anthem · simulated payer line
+    System: AI payer agent · Victor at Anthem (Gemini voice, synthetic scenario)
+    System: Payer line answered · representative on the call
+     Payer: Anthem provider services, this is Victor. How can I help you?
+      Remi: Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim.
+     Payer: I can certainly help with that. Could you please provide the claim number and the date of service?
+      Remi: The claim number is CLM-5007, and the date of service is June 20th, 2026.
+     Payer: Thank you for those details. That claim was denied for medical necessity. And the first level appeal was upheld on November 10th.
+      Remi: One moment please, let me bring in my billing specialist.
+    System: Handoff requested · First-level appeal was upheld, specialist decision needed on whether to proceed with a second-level appeal.
+      Remi: Please hold briefly while I connect with my billing specialist.
+    System: Decision recorded · APPROVED by Gowtham R
+      Remi: We will proceed with filing a second-level appeal. May I please have the reference number for this call and the expected timeline?
+     Payer: Sure, I'll hold.
+      Remi: I'm just waiting for the reference number and timeline for the second-level appeal to conclude our update.
+     Payer: Would you like to file a second-level appeal or accept the denial?
+      Remi: We will be filing a second-level appeal for this claim. Could you please provide the reference number for this call and the timeline?
+     Payer: The case number for the second-level appeal is APL-11977. Peer-to-peer review will be scheduled within 10 business days.
+    System: Follow-up task created · Monitor timeline for peer-to-peer review scheduling.
+      Remi: Thank you for your help. Goodbye.
+    System: Call wrapped up · Remi said goodbye after recording the result
+
+RESULT {"routing": true, "status": "Appealed", "reference": true, "no_error": false, "pass": false, "ref": "APL-11977", "timeline": "10 business days"} handoff=True tools=['dial_payer', 'get_claim', 'lookup_playbook', 'dial_payer', 'request_transfer', 'write_claim_status', 'create_task'] latency=[1432, 1716, 1630, 1545, 2141] error=Gemini Live: 1000 None. 

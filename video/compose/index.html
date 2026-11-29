@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Remi demo compositor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;transition:none!important;animation:none!important}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#04060d;font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:#EEF1FA}
+#stage{position:absolute;inset:0;perspective:2200px;overflow:hidden}
+#bg{position:absolute;inset:0}
+.blob{position:absolute;width:1400px;height:1400px;border-radius:50%;left:0;top:0}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(1000px 640px at 50% 50%,#000 30%,transparent 75%)}
+#parts{position:absolute;inset:0}
+#win{position:absolute;left:160px;top:34px;width:1600px;height:900px;transform-origin:50% 55%}
+#glow{position:absolute;inset:-3px;border-radius:28px;padding:3px}
+#vp{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#0b0f1a}
+#screen{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#screen img{position:absolute;left:0;top:0;width:1920px;height:1080px;filter:brightness(1.3) contrast(1.08) saturate(1.5)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.spot{position:absolute;border-radius:16px;border:3px solid rgba(170,160,255,.95);box-shadow:0 0 0 5000px rgba(3,5,14,.6),0 0 40px rgba(130,117,255,.85),inset 0 0 24px rgba(130,117,255,.35)}
+#cursor{position:absolute;left:0;top:0;width:44px;height:56px;transform-origin:4px 4px}
+.ripple{position:absolute;border-radius:50%;border:4px solid rgba(175,165,255,1);background:rgba(150,140,255,.18)}
+#ui{position:absolute;inset:0;pointer-events:none}
+.callout{position:absolute;left:0;top:0;display:flex;align-items:center;gap:14px;padding:12px 24px 12px 12px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(22,26,46,.96),rgba(12,15,30,.96));font-weight:650;font-size:27px;letter-spacing:-.005em;
+  box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 2px var(--c),0 0 40px -6px var(--c)}
+.callout .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0b0d18;font-weight:900;font-size:24px}
+.callout .ic svg{width:24px;height:24px}
+.line{position:absolute;left:0;top:0;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,var(--c),transparent)}
+.adot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 24px var(--c)}
+.toast{position:absolute;display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;width:610px;
+  background:rgba(12,16,30,.95);box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1.5px rgba(57,214,160,.6)}
+.toast .ck{width:38px;height:38px;border-radius:50%;background:#39d6a0;color:#06281c;display:grid;place-items:center;font-weight:900;font-size:22px;flex:none}
+.toast .nm{font-family:'Cascadia Mono',Consolas,monospace;font-size:21px;color:#a99fff;font-weight:700}
+.toast .tx{font-size:21px;color:#dfe3f1;margin-top:2px}
+.badge{position:absolute;display:flex;align-items:center;gap:12px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:22px;background:rgba(10,12,24,.92);white-space:nowrap}
+#live{left:190px;top:58px;box-shadow:0 0 0 2px rgba(255,77,109,.85),0 0 30px rgba(255,77,109,.45)}
+#live .rd{width:14px;height:14px;border-radius:50%;background:#ff4d6d}
+#chip{right:190px;top:58px;box-shadow:0 0 0 2px rgba(139,128,255,.8),0 0 30px rgba(139,128,255,.35)}
+#ff{left:50%;top:58px;box-shadow:0 0 0 2px rgba(77,163,255,.9),0 0 30px rgba(77,163,255,.45)}
+#cap{position:absolute;left:0;right:0;top:956px;height:110px;display:flex;align-items:center;justify-content:center}
+#capn{font-size:41px;font-weight:700;letter-spacing:-.01em;text-align:center;max-width:1700px;line-height:1.15}
+#capn span{display:inline-block;margin:0 .13em}
+.kw{background:linear-gradient(90deg,#6fb6ff,#a39bff 55%,#ff7ad9);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bub{position:absolute;left:0;right:0;top:946px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#bub .row{display:flex;align-items:center;gap:16px;padding:12px 26px 12px 14px;border-radius:22px;background:rgba(12,15,30,.95);box-shadow:0 0 0 2px var(--c),0 16px 40px rgba(0,0,0,.5);max-width:1720px}
+#bub .who{padding:7px 16px;border-radius:999px;background:var(--c);color:#0b0d18;font-weight:800;font-size:22px;white-space:nowrap}
+#bub .tx{font-size:31px;font-weight:600;line-height:1.2}
+#bub .en{font-size:22px;color:#aab2cc;font-style:italic}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#4DA3FF,#8275FF,#ff7ad9)}
+#kin{position:absolute;inset:0;pointer-events:none}
+.k{position:absolute;left:0;top:0;width:1920px;text-align:center;white-space:nowrap}
+.black{font-family:'Segoe UI Black','Segoe UI',sans-serif;font-weight:900}
+.grad{background:linear-gradient(90deg,#4DA3FF,#8f85ff 45%,#ff6fd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bahn{font-family:Bahnschrift,'Segoe UI',sans-serif;font-weight:700;font-stretch:condensed}
+.pill{display:inline-block;padding:14px 30px;border-radius:999px;font-size:28px;font-weight:650;background:rgba(255,255,255,.06);box-shadow:0 0 0 1.5px rgba(255,255,255,.16);margin:0 10px}
+.card{position:absolute;width:500px;height:300px;border-radius:28px;padding:36px;background:linear-gradient(180deg,rgba(26,30,56,.95),rgba(12,15,30,.95));
+  box-shadow:0 0 0 2px rgba(139,128,255,.55),0 30px 80px rgba(0,0,0,.5),0 0 60px -10px rgba(130,117,255,.6)}
+.card .big{font-size:96px;line-height:1;letter-spacing:-.03em}
+.card .t1{font-size:34px;font-weight:700;margin-top:14px}
+.card .t2{font-size:23px;color:#aab2cc;margin-top:10px}
+#panel{position:absolute;inset:0;background:linear-gradient(115deg,#1a1347 0%,#2a1f8f 35%,#3b6bff 70%,#7a3cff 100%)}
+#panelgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:80px 80px}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div id="grid"></div><canvas id="parts" width="1920" height="1080"></canvas></div>
+  <div id="win"><div id="glow"></div><div id="vp"><div id="screen"><img id="img"><div id="spots"></div><div id="ripples"></div>
+    <svg id="cursor" viewBox="0 0 44 56"><defs><filter id="cs" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".55"/></filter></defs>
+    <path filter="url(#cs)" d="M4 4 L4 40 L13 31.5 L19.5 46 L26 43.2 L19.6 29 L31 29 Z" fill="#fff" stroke="#11131c" stroke-width="2.6" stroke-linejoin="round"/></svg>
+  </div><div id="flash"></div></div></div>
+  <div id="ui">
+    <div class="badge" id="live"><span class="rd"></span>LIVE · real Gemini call audio</div>
+    <div class="badge" id="chip"></div>
+    <div class="badge" id="ff"></div>
+    <div id="callouts"></div><div id="toasts"></div>
+    <div id="cap"><div id="capn"></div></div>
+    <div id="bub"></div>
+    <div id="prog"></div>
+  </div>
+  <div id="kin"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="app.js"></script>
+</body></html>

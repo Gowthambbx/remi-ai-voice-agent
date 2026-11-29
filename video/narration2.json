@@ -1,0 +1,13 @@
+{
+  "voice": "Puck",
+  "lines": {
+    "n1": "Every day, AR teams lose hours on hold with US insurance payers. Meet Remi.",
+    "n2": "A real-time voice agent, built on Gemini Live, that makes those calls for you.",
+    "n3": "Just say it, in Hinglish, Tanglish, Kanglish or English. Gemini understands, and finds the claim.",
+    "n4": "Remi checks the claim and the payer's playbook, then dials the payer itself.",
+    "n5": "But money is never automated. Remi pulls in the specialist, and whispers the context in Hinglish.",
+    "n6": "One click to approve. Remi takes it from there.",
+    "n7": "The claim updates itself, with a complete AI call note.",
+    "n8": "Remi. AI does the waiting. People make the decisions."
+  }
+}

@@ -1,0 +1,7 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Dialing UnitedHealthcare · simulated payer line
+    System: Replaced by a new call
+    System: AI payer agent · Monique at UnitedHealthcare (Gemini voice, synthetic scenario)
+
+RESULT {"routing": true, "status": null, "reference": false, "no_error": true, "pass": false, "ref": null, "timeline": null} handoff=False tools=['get_claim', 'lookup_playbook', 'get_claim'] latency=[] error=None

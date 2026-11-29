@@ -1,0 +1,8 @@
+    System: Connecting to Gemini Live · gemini-3.8-live
+    System: Gemini Live connected · Remi is preparing the call
+    System: Replaced by a new call
+     Payer: Aetna provider services, this
+    System: Replaced by a new call
+    System: Error · 1000 None.
+
+RESULT {"routing": false, "status": null, "reference": false, "no_error": false, "pass": false, "ref": null, "timeline": null} handoff=False tools=['dial_payer', 'get_claim', 'lookup_playbook'] latency=[] error=Gemini Live: 1000 None. 

@@ -1,0 +1,601 @@
+{
+ "run": "raw/run1",
+ "cursor": {
+  "path": [
+   [
+    0.0,
+    980,
+    640
+   ],
+   [
+    8.25,
+    147,
+    268,
+    0.95
+   ],
+   [
+    11.5,
+    416,
+    174,
+    0.8
+   ],
+   [
+    19.75,
+    380,
+    173,
+    0.5
+   ],
+   [
+    51.8,
+    1792,
+    341,
+    0.9
+   ],
+   [
+    53.6,
+    1560,
+    1000,
+    1.0
+   ],
+   [
+    123.8,
+    157,
+    313,
+    0.9
+   ],
+   [
+    135.0,
+    1790,
+    354,
+    0.9
+   ],
+   [
+    137.9,
+    147,
+    268,
+    0.9
+   ],
+   [
+    139.5,
+    1560,
+    1000,
+    1.0
+   ],
+   [
+    172.95,
+    147,
+    358,
+    0.9
+   ],
+   [
+    174.55,
+    419,
+    546,
+    0.75
+   ],
+   [
+    176.6,
+    1500,
+    760,
+    1.0
+   ]
+  ],
+  "clicks": [
+   8.25,
+   11.5,
+   19.75,
+   51.8,
+   123.8,
+   135.0,
+   137.9,
+   174.55
+  ]
+ },
+ "chapters": [
+  {
+   "at": 19.6,
+   "num": "01",
+   "title": "Voice command in Hinglish"
+  },
+  {
+   "at": 36.21,
+   "num": "02",
+   "title": "Mode A \u00b7 Remi calls the payer"
+  },
+  {
+   "at": 71.82,
+   "num": "03",
+   "title": "Mode B \u00b7 The human decides"
+  },
+  {
+   "at": 106.12,
+   "num": "04",
+   "title": "Claim updated with an AI note"
+  }
+ ],
+ "music": "music/bed1.wav",
+ "music_free": 0.6,
+ "music_under": 0.2,
+ "segments": [
+  {
+   "kind": "card",
+   "img": "assets/intro.png",
+   "dur": 8.3
+  },
+  {
+   "kind": "rec",
+   "src": [
+    0.4,
+    11.4
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     0,
+     0,
+     1920
+    ],
+    [
+     5.6,
+     0,
+     0,
+     1920
+    ],
+    [
+     7.4,
+     0,
+     120,
+     1350
+    ],
+    [
+     8.2,
+     0,
+     120,
+     1350
+    ],
+    [
+     9.6,
+     0,
+     10,
+     1200
+    ]
+   ],
+   "trans": "zoom"
+  },
+  {
+   "kind": "rec",
+   "src": [
+    11.4,
+    20.0
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     0,
+     10,
+     1200
+    ]
+   ],
+   "chip": "Specialist speaks a command"
+  },
+  {
+   "kind": "rec",
+   "src": [
+    20.0,
+    48.0
+   ],
+   "speed": 9.0,
+   "zoom": [
+    [
+     0,
+     0,
+     10,
+     1200
+    ]
+   ]
+  },
+  {
+   "kind": "rec",
+   "src": [
+    48.0,
+    53.0
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     0,
+     10,
+     1200
+    ],
+    [
+     2.3,
+     0,
+     10,
+     1200
+    ],
+    [
+     3.5,
+     720,
+     10,
+     1200
+    ],
+    [
+     4.2,
+     720,
+     10,
+     1200
+    ],
+    [
+     5.0,
+     400,
+     0,
+     1500
+    ]
+   ]
+  },
+  {
+   "kind": "rec",
+   "src": [
+    53.0,
+    64.5
+   ],
+   "speed": 1.3,
+   "zoom": [
+    [
+     0,
+     400,
+     0,
+     1500
+    ],
+    [
+     2.0,
+     0,
+     0,
+     1920
+    ],
+    [
+     8.8,
+     380,
+     300,
+     1350
+    ]
+   ]
+  },
+  {
+   "kind": "hold",
+   "at": 64.5,
+   "dur": 0.5,
+   "zoom": [
+    [
+     0,
+     380,
+     300,
+     1350
+    ]
+   ]
+  },
+  {
+   "kind": "rec",
+   "src": [
+    64.5,
+    75.0
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     380,
+     300,
+     1350
+    ]
+   ],
+   "chip": "Real call audio \u00b7 AI payer plays the Aetna rep"
+  },
+  {
+   "kind": "rec",
+   "src": [
+    75.0,
+    109.9
+   ],
+   "speed": 8.0,
+   "zoom": [
+    [
+     0,
+     380,
+     300,
+     1350
+    ],
+    [
+     4.3,
+     0,
+     0,
+     1920
+    ]
+   ],
+   "whoosh": true
+  },
+  {
+   "kind": "rec",
+   "src": [
+    109.9,
+    121.3
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     0,
+     0,
+     1920
+    ],
+    [
+     2.5,
+     380,
+     300,
+     1350
+    ]
+   ],
+   "chip": "Real call audio \u00b7 AI payer plays the Aetna rep"
+  },
+  {
+   "kind": "rec",
+   "src": [
+    121.3,
+    131.0
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     380,
+     300,
+     1350
+    ],
+    [
+     1.6,
+     0,
+     0,
+     1920
+    ],
+    [
+     4.2,
+     0,
+     0,
+     1920
+    ],
+    [
+     6.0,
+     280,
+     200,
+     1250
+    ]
+   ]
+  },
+  {
+   "kind": "hold",
+   "at": 131.0,
+   "dur": 7.2,
+   "zoom": [
+    [
+     0,
+     280,
+     200,
+     1250
+    ]
+   ],
+   "chip": "Whisper voice \u00b7 Hinglish"
+  },
+  {
+   "kind": "rec",
+   "src": [
+    133.4,
+    139.7
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     280,
+     200,
+     1250
+    ],
+    [
+     0.9,
+     670,
+     120,
+     1250
+    ],
+    [
+     2.4,
+     670,
+     120,
+     1250
+    ],
+    [
+     3.6,
+     0,
+     0,
+     1920
+    ]
+   ]
+  },
+  {
+   "kind": "rec",
+   "src": [
+    143.4,
+    154.2
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     0,
+     0,
+     1920
+    ],
+    [
+     1.5,
+     380,
+     300,
+     1350
+    ]
+   ],
+   "chip": "Real call audio \u00b7 AI payer plays the Aetna rep"
+  },
+  {
+   "kind": "rec",
+   "src": [
+    173.6,
+    182.6
+   ],
+   "speed": 1.0,
+   "zoom": [
+    [
+     0,
+     0,
+     150,
+     1300
+    ],
+    [
+     1.6,
+     0,
+     150,
+     1300
+    ],
+    [
+     3.2,
+     900,
+     330,
+     1020
+    ],
+    [
+     9.0,
+     900,
+     330,
+     1020
+    ]
+   ],
+   "trans": "zoom"
+  },
+  {
+   "kind": "card",
+   "img": "assets/outro.png",
+   "dur": 5.3,
+   "trans": "zoom"
+  }
+ ],
+ "narration": [
+  {
+   "at": 0.35,
+   "wav": "narr/n1_intro.wav",
+   "text": "AR teams in India spend hours on hold with US insurance payers, chasing denied claims. Meet Remi."
+  },
+  {
+   "at": 8.55,
+   "wav": "narr/n2_overview.wav",
+   "text": "Remi is a voice agent built on Gemini Live. It calls the payer, works the claim, and keeps your team in control. This is the operations console."
+  },
+  {
+   "at": 27.5,
+   "wav": "narr/n3_command.wav",
+   "text": "The specialist just speaks: Hinglish, Tanglish, Kanglish or English. Gemini understands, and finds the claim."
+  },
+  {
+   "at": 36.461,
+   "wav": "narr/n4_call.wav",
+   "text": "Remi then makes the call itself. It checks the claim and the payer's playbook, and talks to the rep in real time."
+  },
+  {
+   "at": 72.72,
+   "wav": "narr/n5_handoff.wav",
+   "text": "When money is involved, Remi never decides alone. It calls the specialist in, with a whisper in Hinglish."
+  },
+  {
+   "at": 88.92,
+   "wav": "narr/n6_approve.wav",
+   "text": "Approve with one click, or take over the call. Remi gets the reference number, and wraps up."
+  },
+  {
+   "at": 106.02,
+   "wav": "narr/n7_claims.wav",
+   "text": "The claim is updated, every field Remi wrote is marked, and the whole call is summarised as a note."
+  },
+  {
+   "at": 115.52,
+   "wav": "narr/n9_outro.wav",
+   "text": "Remi. AI does the waiting. People make the decisions."
+  }
+ ],
+ "dialog": [
+  {
+   "at": 20.35,
+   "dur": 7.1,
+   "who": "Specialist",
+   "text": "Remi, Aetna ka timely filing denied claim hai, CLM 4471. Unko call karke status check karo."
+  },
+  {
+   "at": 45.657,
+   "dur": 4.0,
+   "who": "Aetna rep",
+   "text": "Aetna provider services, this is Dana. How can I help you?"
+  },
+  {
+   "at": 51.157,
+   "dur": 4.6,
+   "who": "Remi",
+   "text": "Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim."
+  },
+  {
+   "at": 56.157,
+   "dur": 4.2,
+   "who": "",
+   "text": "Remi gives the claim number and date of service, then proves the claim was filed on time."
+  },
+  {
+   "at": 60.82,
+   "dur": 6.5,
+   "who": "Aetna rep",
+   "text": "Thank you for that proof. I can send this claim for reprocessing now. Do you approve reprocessing?"
+  },
+  {
+   "at": 68.52,
+   "dur": 3.0,
+   "who": "Remi",
+   "text": "One moment please, let me bring in my billing specialist."
+  },
+  {
+   "at": 81.57,
+   "dur": 6.7,
+   "who": "Whisper",
+   "text": "Gowtham, payer ko aapki zaroorat hai: reprocessing approval. Kya aap abhi join kar sakte ho?"
+  },
+  {
+   "at": 95.32,
+   "dur": 3.7,
+   "who": "Aetna rep",
+   "text": "The reference number is REF88213."
+  },
+  {
+   "at": 100.52,
+   "dur": 4.9,
+   "who": "Remi",
+   "text": "To confirm, that reference number is R E F 8 8 2 1 3. Thank you so much."
+  }
+ ],
+ "sfx": [
+  {
+   "at": 20.35,
+   "wav": "raw/command.wav",
+   "gain": 0.95
+  },
+  {
+   "at": 81.57,
+   "wav": "raw/run1/speak/1795933419.402.wav",
+   "gain": 0.95
+  }
+ ],
+ "duck": 0.14
+}

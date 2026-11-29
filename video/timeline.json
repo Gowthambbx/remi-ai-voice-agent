@@ -1,0 +1,785 @@
+{
+ "run": "raw/run1",
+ "T0": 1795933285.8682928,
+ "total": 119.04444444444442,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "kinetic",
+   "dur": 7.6,
+   "start": 0.0
+  },
+  {
+   "id": "overview",
+   "kind": "rec",
+   "src": [
+    2.3,
+    9.8
+   ],
+   "speed": 1.0,
+   "dur": 7.500000000000001,
+   "zoom": [
+    [
+     0,
+     0,
+     0,
+     1920
+    ],
+    [
+     4.5,
+     0,
+     60,
+     1400
+    ],
+    [
+     6.6,
+     0,
+     10,
+     1300
+    ]
+   ],
+   "callouts": [
+    {
+     "at": 0.9,
+     "dur": 3.0,
+     "text": "Live operations console",
+     "icon": "dot",
+     "stage": [
+      960,
+      120
+     ]
+    }
+   ],
+   "start": 7.6
+  },
+  {
+   "id": "command",
+   "kind": "rec",
+   "src": [
+    11.4,
+    20.0
+   ],
+   "speed": 1.0,
+   "dur": 8.6,
+   "zoom": [
+    [
+     0,
+     120,
+     40,
+     1100
+    ]
+   ],
+   "chip": "Specialist speaks a command",
+   "spots": [
+    {
+     "a": 0.5,
+     "b": 8.4,
+     "r": [
+      330,
+      145,
+      700,
+      203
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "at": 1.0,
+     "dur": 7.0,
+     "text": "Speaking Hinglish",
+     "icon": "mic",
+     "anchor": [
+      700,
+      174
+     ],
+     "dx": 60,
+     "dy": 30
+    }
+   ],
+   "start": 15.1
+  },
+  {
+   "id": "understand",
+   "kind": "rec",
+   "src": [
+    20.0,
+    48.0
+   ],
+   "speed": 9.0,
+   "dur": 3.111111111111111,
+   "zoom": [
+    [
+     0,
+     120,
+     40,
+     1100
+    ]
+   ],
+   "callouts": [
+    {
+     "at": 0.1,
+     "dur": 3.0,
+     "text": "Gemini 3.8 Flash is understanding\u2026",
+     "icon": "spark",
+     "stage": [
+      960,
+      520
+     ]
+    }
+   ],
+   "start": 23.7
+  },
+  {
+   "id": "result",
+   "kind": "rec",
+   "src": [
+    48.0,
+    53.0
+   ],
+   "speed": 1.0,
+   "dur": 5.0,
+   "zoom": [
+    [
+     0,
+     120,
+     40,
+     1100
+    ],
+    [
+     1.0,
+     380,
+     60,
+     1500
+    ]
+   ],
+   "spots": [
+    {
+     "a": 0.5,
+     "b": 2.8,
+     "r": [
+      326,
+      200,
+      1890,
+      378
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "at": 0.8,
+     "dur": 2.2,
+     "text": "Language: Hinglish",
+     "icon": "check",
+     "anchor": [
+      1120,
+      234
+     ],
+     "dx": 0,
+     "dy": -60,
+     "tone": "ok"
+    },
+    {
+     "at": 1.3,
+     "dur": 1.9,
+     "text": "Claim CLM-4471 found",
+     "icon": "check",
+     "anchor": [
+      894,
+      296
+     ],
+     "dx": -40,
+     "dy": 80,
+     "tone": "ok"
+    }
+   ],
+   "start": 26.8111
+  },
+  {
+   "id": "modeA",
+   "kind": "kinetic",
+   "dur": 2.2,
+   "title": "MODE A",
+   "sub": "Remi makes the call. By itself.",
+   "start": 31.8111
+  },
+  {
+   "id": "prep",
+   "kind": "rec",
+   "src": [
+    53.0,
+    64.5
+   ],
+   "speed": 1.6,
+   "dur": 7.1875,
+   "zoom": [
+    [
+     0,
+     380,
+     60,
+     1500
+    ],
+    [
+     2.0,
+     0,
+     0,
+     1920
+    ],
+    [
+     7.2,
+     381,
+     321,
+     1350
+    ]
+   ],
+   "toasts": [
+    {
+     "at": 3.8,
+     "name": "get_claim",
+     "text": "CLM-4471 \u00b7 Aetna \u00b7 $1,240 \u00b7 timely filing"
+    },
+    {
+     "at": 4.25,
+     "name": "lookup_playbook",
+     "text": "Aetna playbook \u00b7 timely-filing appeal"
+    },
+    {
+     "at": 4.5,
+     "name": "dial_payer",
+     "text": "Calling Aetna provider services\u2026"
+    }
+   ],
+   "start": 34.0111
+  },
+  {
+   "id": "dial",
+   "kind": "hold",
+   "at": 64.5,
+   "dur": 0.4,
+   "zoom": [
+    [
+     0,
+     381,
+     321,
+     1350
+    ]
+   ],
+   "start": 41.1986
+  },
+  {
+   "id": "greet",
+   "kind": "rec",
+   "src": [
+    64.6,
+    74.9
+   ],
+   "speed": 1.0,
+   "dur": 10.300000000000011,
+   "zoom": [
+    [
+     0,
+     381,
+     321,
+     1350
+    ],
+    [
+     10.3,
+     440,
+     360,
+     1240
+    ]
+   ],
+   "live": true,
+   "callouts": [
+    {
+     "at": 0.4,
+     "dur": 3.2,
+     "text": "AI payer (Gemini) plays the Aetna rep",
+     "icon": "info",
+     "stage": [
+      960,
+      112
+     ]
+    }
+   ],
+   "start": 41.5986
+  },
+  {
+   "id": "verify",
+   "kind": "rec",
+   "src": [
+    75.0,
+    109.9
+   ],
+   "speed": 8.0,
+   "dur": 4.362500000000001,
+   "zoom": [
+    [
+     0,
+     440,
+     360,
+     1240
+    ],
+    [
+     4.3,
+     0,
+     0,
+     1920
+    ]
+   ],
+   "ff": "Remi proves the claim was filed on time",
+   "start": 51.8986
+  },
+  {
+   "id": "ask",
+   "kind": "rec",
+   "src": [
+    109.9,
+    121.3
+   ],
+   "speed": 1.0,
+   "dur": 11.399999999999991,
+   "zoom": [
+    [
+     0,
+     0,
+     0,
+     1920
+    ],
+    [
+     2.0,
+     381,
+     321,
+     1350
+    ],
+    [
+     6.0,
+     440,
+     360,
+     1240
+    ]
+   ],
+   "live": true,
+   "callouts": [
+    {
+     "at": 6.7,
+     "dur": 4.6,
+     "text": "Money decision detected \u2192 human",
+     "icon": "alert",
+     "anchor": [
+      1056,
+      755
+     ],
+     "dx": 0,
+     "dy": -330,
+     "tone": "warn"
+    }
+   ],
+   "start": 56.2611
+  },
+  {
+   "id": "modeB",
+   "kind": "kinetic",
+   "dur": 2.2,
+   "title": "MODE B",
+   "sub": "Humans decide the money.",
+   "start": 67.6611
+  },
+  {
+   "id": "handoff",
+   "kind": "rec",
+   "src": [
+    121.3,
+    131.0
+   ],
+   "speed": 1.2,
+   "dur": 8.083333333333336,
+   "zoom": [
+    [
+     0,
+     440,
+     360,
+     1240
+    ],
+    [
+     1.2,
+     0,
+     0,
+     1920
+    ],
+    [
+     3.0,
+     0,
+     0,
+     1920
+    ],
+    [
+     4.4,
+     270,
+     170,
+     1650
+    ]
+   ],
+   "spots": [
+    {
+     "a": 3.4,
+     "b": 6.6,
+     "r": [
+      336,
+      284,
+      1900,
+      426
+     ]
+    }
+   ],
+   "callouts": [
+    {
+     "at": 3.6,
+     "dur": 3.4,
+     "text": "Approval required \u00b7 never automated",
+     "icon": "shield",
+     "anchor": [
+      900,
+      284
+     ],
+     "dx": 0,
+     "dy": -50,
+     "tone": "warn"
+    }
+   ],
+   "start": 69.8611
+  },
+  {
+   "id": "whisper",
+   "kind": "hold",
+   "at": 131.0,
+   "dur": 7.0,
+   "zoom": [
+    [
+     0,
+     270,
+     170,
+     1650
+    ],
+    [
+     1.2,
+     260,
+     380,
+     1000
+    ]
+   ],
+   "live": true,
+   "chip": "Whisper voice \u00b7 Hinglish",
+   "spots": [
+    {
+     "a": 0.7,
+     "b": 6.8,
+     "r": [
+      365,
+      556,
+      1150,
+      630
+     ]
+    }
+   ],
+   "start": 77.9444
+  },
+  {
+   "id": "approve",
+   "kind": "rec",
+   "src": [
+    133.4,
+    139.7
+   ],
+   "speed": 1.0,
+   "dur": 6.299999999999983,
+   "zoom": [
+    [
+     0,
+     260,
+     380,
+     1000
+    ],
+    [
+     0.8,
+     700,
+     150,
+     1220
+    ],
+    [
+     2.6,
+     700,
+     150,
+     1220
+    ],
+    [
+     3.6,
+     0,
+     0,
+     1920
+    ]
+   ],
+   "callouts": [
+    {
+     "at": 1.75,
+     "dur": 2.6,
+     "text": "Approved by Gowtham R \u00b7 logged",
+     "icon": "check",
+     "anchor": [
+      1790,
+      354
+     ],
+     "dx": -260,
+     "dy": 110,
+     "tone": "ok"
+    }
+   ],
+   "start": 84.9444
+  },
+  {
+   "id": "reference",
+   "kind": "rec",
+   "src": [
+    143.4,
+    154.2
+   ],
+   "speed": 1.0,
+   "dur": 10.799999999999983,
+   "zoom": [
+    [
+     0,
+     0,
+     0,
+     1920
+    ],
+    [
+     1.5,
+     381,
+     321,
+     1350
+    ],
+    [
+     10.8,
+     440,
+     360,
+     1240
+    ]
+   ],
+   "live": true,
+   "callouts": [
+    {
+     "at": 4.4,
+     "dur": 5.0,
+     "text": "REF88213 captured",
+     "icon": "check",
+     "anchor": [
+      1056,
+      755
+     ],
+     "dx": 0,
+     "dy": -330,
+     "tone": "ok"
+    }
+   ],
+   "start": 91.2444
+  },
+  {
+   "id": "claims",
+   "kind": "rec",
+   "src": [
+    173.6,
+    182.6
+   ],
+   "speed": 1.0,
+   "dur": 9.0,
+   "zoom": [
+    [
+     0,
+     0,
+     150,
+     1300
+    ],
+    [
+     1.8,
+     0,
+     150,
+     1300
+    ],
+    [
+     3.0,
+     1100,
+     540,
+     820
+    ]
+   ],
+   "callouts": [
+    {
+     "at": 3.3,
+     "dur": 5.0,
+     "text": "AI call note \u00b7 written by Remi",
+     "icon": "spark",
+     "stage": [
+      700,
+      300
+     ],
+     "tone": "accent"
+    },
+    {
+     "at": 4.0,
+     "dur": 4.4,
+     "text": "Decision \u00b7 approved by the specialist",
+     "icon": "check",
+     "stage": [
+      760,
+      390
+     ],
+     "tone": "ok"
+    }
+   ],
+   "start": 102.0444
+  },
+  {
+   "id": "outro",
+   "kind": "kinetic",
+   "dur": 8.0,
+   "start": 111.0444
+  }
+ ],
+ "narr": [
+  {
+   "at": 0.25,
+   "dur": 4.346,
+   "wav": "narr3/n1.wav",
+   "text": "Every day, AR teams lose hours on hold with US insurance payers. Meet Remi."
+  },
+  {
+   "at": 8.1,
+   "dur": 3.925,
+   "wav": "narr3/n2.wav",
+   "text": "A real-time voice agent, built on Gemini Live, that makes those calls for you."
+  },
+  {
+   "at": 23.7,
+   "dur": 6.487,
+   "wav": "narr3/n3.wav",
+   "text": "Just say it, in Hinglish, Tanglish, Kanglish or English. Gemini understands, and finds the claim."
+  },
+  {
+   "at": 34.411,
+   "dur": 3.955,
+   "wav": "narr3/n4.wav",
+   "text": "Remi checks the claim and the payer's playbook, then dials the payer itself."
+  },
+  {
+   "at": 70.261,
+   "dur": 5.237,
+   "wav": "narr3/n5.wav",
+   "text": "But money is never automated. Remi pulls in the specialist, and whispers the context in Hinglish."
+  },
+  {
+   "at": 86.944,
+   "dur": 2.403,
+   "wav": "narr3/n6.wav",
+   "text": "One click to approve. Remi takes it from there."
+  },
+  {
+   "at": 102.444,
+   "dur": 3.676,
+   "wav": "narr3/n7.wav",
+   "text": "The claim updates itself, with a complete AI call note."
+  },
+  {
+   "at": 115.644,
+   "dur": 3.207,
+   "wav": "narr3/n8.wav",
+   "text": "Remi. AI does the waiting. People make the decisions."
+  }
+ ],
+ "dialog": [
+  {
+   "at": 16.15,
+   "dur": 7.1,
+   "who": "Specialist",
+   "text": "Remi, Aetna ka timely filing denied claim hai, CLM 4471. Unko call karke status check karo.",
+   "en": "Remi, there's a timely-filing denial with Aetna, CLM-4471. Call them and check the status."
+  },
+  {
+   "at": 41.799,
+   "dur": 3.9,
+   "who": "Aetna rep",
+   "text": "Aetna provider services, this is Dana. How can I help you?"
+  },
+  {
+   "at": 47.299,
+   "dur": 4.5,
+   "who": "Remi",
+   "text": "Hi, this is Remi calling on behalf of Sunrise Family Clinic about a claim."
+  },
+  {
+   "at": 56.861,
+   "dur": 6.4,
+   "who": "Aetna rep",
+   "text": "Thank you for that proof. I can send this claim for reprocessing now. Do you approve reprocessing?"
+  },
+  {
+   "at": 64.561,
+   "dur": 3.0,
+   "who": "Remi",
+   "text": "One moment please, let me bring in my billing specialist."
+  },
+  {
+   "at": 78.194,
+   "dur": 6.6,
+   "who": "Whisper",
+   "text": "Gowtham, payer ko aapki zaroorat hai: reprocessing approval. Kya aap abhi join kar sakte ho?",
+   "en": "Gowtham, the payer needs you: reprocessing approval. Can you join now?"
+  },
+  {
+   "at": 91.744,
+   "dur": 3.7,
+   "who": "Aetna rep",
+   "text": "The reference number is REF88213."
+  },
+  {
+   "at": 96.944,
+   "dur": 4.9,
+   "who": "Remi",
+   "text": "To confirm, that reference number is R-E-F 8-8-2-1-3. Thank you so much."
+  }
+ ],
+ "sfx": [
+  {
+   "at": 16.15,
+   "wav": "raw/command.wav",
+   "gain": 0.95
+  },
+  {
+   "at": 78.194,
+   "wav": "raw/run1/speak/1795933419.402.wav",
+   "gain": 0.95
+  }
+ ],
+ "clicks": [
+  13.55,
+  15.2,
+  23.45,
+  30.611,
+  71.944,
+  86.544,
+  89.444,
+  102.994
+ ],
+ "whoosh": [
+  7.15,
+  31.661,
+  67.511,
+  51.599,
+  110.644
+ ],
+ "impact": [
+  3.55,
+  31.931,
+  67.781,
+  115.444
+ ],
+ "music": "music/launch42.wav"
+}

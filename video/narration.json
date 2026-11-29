@@ -1,0 +1,14 @@
+{
+  "voice": "Kore",
+  "lines": {
+    "n1_intro": "AR teams in India spend hours on hold with US insurance payers, chasing denied claims. Meet Remi.",
+    "n2_overview": "Remi is a voice agent built on Gemini Live. It calls the payer, works the claim, and keeps your team in control. This is the operations console.",
+    "n3_command": "The specialist just speaks: Hinglish, Tanglish, Kanglish or English. Gemini understands, and finds the claim.",
+    "n4_call": "Remi then makes the call itself. It checks the claim and the payer's playbook, and talks to the rep in real time.",
+    "n5_handoff": "When money is involved, Remi never decides alone. It calls the specialist in, with a whisper in Hinglish.",
+    "n6_approve": "Approve with one click, or take over the call. Remi gets the reference number, and wraps up.",
+    "n7_claims": "The claim is updated, every field Remi wrote is marked, and the whole call is summarised as a note.",
+    "n8_intel": "Managers see outcomes, handoffs and time saved across every call.",
+    "n9_outro": "Remi. AI does the waiting. People make the decisions."
+  }
+}

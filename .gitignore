@@ -1,0 +1,39 @@
+# dependencies & builds
+node_modules/
+web/dist/
+.venv/
+**/__pycache__/
+*.py[cod]
+
+# local / dev scratch
+live_probe.py
+probe_tools.py
+test_gemini.py
+.claude/
+
+# generated audio caches (regenerated on demand)
+server/assets/
+
+# video production: raw recordings, renders and generated audio (large)
+video/raw/
+video/narr/
+video/narr2/
+video/narr3/
+video/music/
+video/*.mp4
+video/*.wav
+video/build_audio.wav
+video/x.mp4
+
+# manual build artefacts
+manual/node_modules/
+manual/shots/
+manual/*.jpg
+manual/Remi_User_Manual.*
+manual/remi-logo.svg
+
+# secrets (none are used, but never commit them)
+.env
+.env.*
+*.pem
+*credentials*.json
