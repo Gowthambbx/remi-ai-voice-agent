@@ -9,7 +9,6 @@ web/dist/
 live_probe.py
 probe_tools.py
 test_gemini.py
-.claude/
 
 # generated audio caches (regenerated on demand)
 server/assets/
