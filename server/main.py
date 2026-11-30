@@ -17,6 +17,7 @@ from call_session import LIVE_MODEL, TEXT_MODEL, CallSession, Peer, hub, text_cl
 import asyncio
 
 import hosting
+import usage as gcp_usage
 
 from payer_agent import PayerAgent
 from payer_sim import PayerSim, SCENARIOS, prewarm, scenario_list
@@ -33,6 +34,20 @@ async def _startup():
 @app.get("/api/scenarios")
 async def scenarios():
     return scenario_list()
+
+
+@app.get("/api/usage")
+async def cloud_usage(period: str = "month"):
+    """Google Cloud usage for the Settings page (Cloud Monitoring, cached 2 min)."""
+    if period not in ("today", "7d", "month"):
+        raise HTTPException(400, "period must be today, 7d or month")
+    try:
+        return await asyncio.to_thread(gcp_usage.usage, period)
+    except Exception as e:  # most often: the service account lacks Monitoring Viewer
+        msg = str(e)
+        if "403" in msg:
+            msg = "No permission to read Cloud Monitoring. Grant the Monitoring Viewer role to the service account."
+        raise HTTPException(503, f"Usage is unavailable right now: {msg[:200]}")
 
 
 @app.get("/api/health")

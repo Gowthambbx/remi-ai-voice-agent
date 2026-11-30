@@ -5,6 +5,7 @@ import { SPECIALISTS } from "../data/mock";
 import { useSim } from "../lib/callSim";
 import { setMode } from "../lib/liveCall";
 import { useTheme } from "../components/layout/AppShell";
+import { CloudUsage } from "../components/settings/CloudUsage";
 
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -36,6 +37,8 @@ export default function SettingsPage() {
   return (
     <Page className="max-w-[980px]">
       <PageTitle kicker="Workspace · SUPERNOVA" title="Settings" sub="How Remi speaks, when it hands off, and what it is allowed to change." right={<DemoTag>Saved locally · demo</DemoTag>} />
+
+      <CloudUsage />
 
       <div className="card mb-4 px-5">
         <div className="label pt-5">Appearance</div>
