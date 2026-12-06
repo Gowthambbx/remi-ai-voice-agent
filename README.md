@@ -7,7 +7,7 @@
 **A Gemini Live voice agent that calls US insurance payers for India-based medical billing (AR) teams.**
 *AI does the waiting. People make the decisions.*
 
-[Live demo](https://remi-157787341715.us-central1.run.app) · [Demo video](media/Remi_Demo.mp4) · [User manual (PDF)](docs/Remi_User_Manual.pdf) · [Test scenarios](docs/SCENARIOS.md)
+[Live demo](https://remi-live-157787341715.us-east1.run.app) · [Demo video](media/Remi_Demo.mp4) · [User manual (PDF)](docs/Remi_User_Manual.pdf) · [Test scenarios](docs/SCENARIOS.md)
 
 **Live demo passcode: `supernova-8170`** · open in Chrome, allow the microphone, and click **Live** in the top bar
 
