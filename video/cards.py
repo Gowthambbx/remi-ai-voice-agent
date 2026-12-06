@@ -28,7 +28,7 @@ CARDS = {
     "outro": f"""<div class="c"><div class="logo">{LOGO}</div><h1 style="font-size:96px">Remi</h1>
       <p style="margin-top:34px"><span class="g">AI does the waiting. People make the decisions.</span></p>
       <div class="pills"><div class="pill">Gemini Live</div><div class="pill">Vertex AI</div><div class="pill">Cloud Run</div><div class="pill">Hinglish · Tanglish · Kanglish</div></div>
-      <div class="url">remi-157787341715.us-central1.run.app</div>
+      <div class="url">remi-live-157787341715.us-east1.run.app</div>
       <div class="k" style="margin-top:30px">TEAM SUPERNOVA · BUILD WITH GOOGLE GEMINI</div></div>""",
 }
 
