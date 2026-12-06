@@ -175,7 +175,7 @@ function kOutro(lt, d) {
   h += `<div class="k black" style="top:430px;font-size:120px;letter-spacing:-.03em;opacity:${ramp(lt, L + 0.3, 0.3) * fin}">Remi</div>`;
   const tg = eout(ramp(lt, L + 0.6, 0.5));
   h += `<div class="k" style="top:600px;font-size:54px;font-weight:800;opacity:${tg * fin};transform:translateY(${(1 - tg) * 30}px)"><span class="grad">AI does the waiting. People make the decisions.</span></div>`;
-  h += `<div class="k" style="top:720px;font-size:30px;font-family:'Cascadia Mono',Consolas,monospace;color:#c8cde0;opacity:${ramp(lt, L + 1.0, 0.4) * fin}">remi-157787341715.us-central1.run.app</div>`;
+  h += `<div class="k" style="top:720px;font-size:30px;font-family:'Cascadia Mono',Consolas,monospace;color:#c8cde0;opacity:${ramp(lt, L + 1.0, 0.4) * fin}">remi-live-157787341715.us-east1.run.app</div>`;
   h += `<div class="k" style="top:800px;font-size:24px;letter-spacing:.32em;font-weight:700;color:#8e97b3;opacity:${ramp(lt, L + 1.2, 0.4) * fin}">TEAM SUPERNOVA · BUILD WITH GOOGLE GEMINI</div>`;
   return h;
 }
