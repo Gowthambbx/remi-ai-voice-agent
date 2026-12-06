@@ -49,7 +49,7 @@ async def main():
         await p.evaluate("localStorage.setItem('remi.theme','dark')")
         await shot("payer", "/payer")
         # hosted login page (no passcode entered)
-        await p.goto("https://remi-157787341715.us-central1.run.app/")
+        await p.goto("https://remi-live-157787341715.us-east1.run.app/")
         await shot("login", wait=2500)
         await b.close()
 
