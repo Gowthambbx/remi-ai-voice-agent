@@ -108,7 +108,7 @@ function legend(items) {
 }
 
 /* ---------- content ---------- */
-const URL = "https://remi-157787341715.us-central1.run.app";
+const URL = "https://remi-live-157787341715.us-east1.run.app";
 const C = [];
 
 // Cover
