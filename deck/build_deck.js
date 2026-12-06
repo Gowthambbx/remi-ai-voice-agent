@@ -8,7 +8,7 @@ const meta = JSON.parse(fs.readFileSync(IMG("meta.json"), "utf8"));
 const NAVY = "14245E", INK = "0F1016", MUTED = "525A70", TINT = "EEF2FB", LINE = "D6DCEB";
 const BLUE = "4285F4", PURPLE = "6B5CE7", GREEN = "1E9E6A", AMBER = "C77700", WHITE = "FFFFFF";
 const FONT = "Segoe UI";
-const URL = "https://remi-157787341715.us-central1.run.app";
+const URL = "https://remi-live-157787341715.us-east1.run.app";
 const GH = "https://github.com/Gowthambbx/remi-ai-voice-agent";
 
 const pres = new pptxgen();
